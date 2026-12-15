@@ -1,6 +1,6 @@
 /* ================= estado e renderização ================= */
 let lang="pt",T=UI.pt,TYPES,COL,D,TREE,META;
-let curType="S",openIdx=-1,treeSel=0,metaSel=0;
+let curType="S",openIdx=-1,treeSel=0,metaSel=0,shown=[];
 const TN=k=>k==="X"?T.tbdT:TYPES[k].n;
 
 function drawTypes(){
@@ -43,12 +43,12 @@ function pills(d){
 }
 function drawList(){
   const q=$("#q").value.trim().toLowerCase(),c=$("#fc").value,t=$("#ft").value,s=$("#fs").value;
-  const L=$("#list");L.innerHTML="";let n=0;
+  const L=$("#list");L.innerHTML="";let n=0;shown=[];
   D.forEach((d,i)=>{
     if(c&&d.col!==c)return; if(t&&d.t!==t)return;
     if(s==="ex"&&!d.ex)return; if(s==="pr"&&d.ex)return;
     if(q&&!(d.name+" "+d.id+" "+d.inst+" "+d.vars+" "+d.code).toLowerCase().includes(q))return;
-    n++;
+    n++;shown.push(d);
     const on=openIdx===i;
     const wrap=el("div",{class:on?"bg-slate-50 dark:bg-slate-950/40":""});
     const r=el("button",{type:"button","aria-expanded":on,class:"grid w-full cursor-pointer grid-cols-[3.5rem_minmax(0,1fr)_auto] items-center gap-4 px-5 py-3 text-left text-sm transition hover:bg-slate-50 md:grid-cols-[3.5rem_minmax(0,1.6fr)_minmax(0,1.2fr)_10rem_auto_1rem] dark:hover:bg-slate-800/50"+FOCUS},
@@ -70,7 +70,10 @@ function drawList(){
         row(T.f.type,esc(TN(d.t))+(d.t!=="X"?` · <a class="font-medium text-emerald-700 underline decoration-emerald-600/30 underline-offset-2 hover:decoration-emerald-600 dark:text-emerald-300" href="#niveis" data-t="${d.t}">${T.seelv}</a>`:""))+
         row(T.f.vars,esc(d.vars))+row(T.f.inst,esc(d.inst))+row(T.f.where,esc(d.where))+row(T.f.freq,esc(d.freq))+
         (d.note?row(T.f.note,esc(d.note)):"")+
-        (ex?row(T.f.ex,`<div class="space-y-1.5">${ex}</div>`):"")+`</dl>`));
+        (ex?row(T.f.ex,`<div class="space-y-1.5">${ex}</div>`):"")+
+        (exportable(d)?row(T.f.exp,`<div class="flex flex-wrap gap-2"><button type="button" class="btn btn-sm" data-x="meta"><svg viewBox="0 0 20 20" fill="currentColor" class="h-3.5 w-3.5" aria-hidden="true"><path d="M10 3a.75.75 0 0 1 .75.75v6.69l2.22-2.22a.75.75 0 1 1 1.06 1.06l-3.5 3.5a.75.75 0 0 1-1.06 0l-3.5-3.5a.75.75 0 1 1 1.06-1.06l2.22 2.22V3.75A.75.75 0 0 1 10 3ZM4.5 14.25a.75.75 0 0 1 .75.75v.5c0 .14.11.25.25.25h9a.25.25 0 0 0 .25-.25V15a.75.75 0 0 1 1.5 0v.5A1.75 1.75 0 0 1 14.5 17.25h-9A1.75 1.75 0 0 1 3.75 15.5V15a.75.75 0 0 1 .75-.75Z"/></svg><span>${T.b_meta}</span></button><button type="button" class="btn btn-sm" data-x="zip"><svg viewBox="0 0 20 20" fill="currentColor" class="h-3.5 w-3.5" aria-hidden="true"><path d="M10 3a.75.75 0 0 1 .75.75v6.69l2.22-2.22a.75.75 0 1 1 1.06 1.06l-3.5 3.5a.75.75 0 0 1-1.06 0l-3.5-3.5a.75.75 0 1 1 1.06-1.06l2.22 2.22V3.75A.75.75 0 0 1 10 3ZM4.5 14.25a.75.75 0 0 1 .75.75v.5c0 .14.11.25.25.25h9a.25.25 0 0 0 .25-.25V15a.75.75 0 0 1 1.5 0v.5A1.75 1.75 0 0 1 14.5 17.25h-9A1.75 1.75 0 0 1 3.75 15.5V15a.75.75 0 0 1 .75-.75Z"/></svg><span>${T.b_skel}</span></button></div>`):"")+`</dl>`));
+      const bm=wrap.querySelector('[data-x="meta"]'),bz=wrap.querySelector('[data-x="zip"]');
+      if(bm){const Y=TYPES[d.t],lv=d.lv.includes(Y.ref)?Y.ref:recordLevels(d).slice(-1)[0];bm.onclick=()=>dlDatacite(d.id,lv);bz.onclick=()=>dlPackage(d.id)}
       const a=wrap.querySelector("a[data-t]");if(a)a.onclick=()=>{curType=a.dataset.t;drawTypes()};
     }
     L.append(wrap);
@@ -153,6 +156,17 @@ function drawMeta(){
   $("#metaDetail").innerHTML=`<h3 class="mb-2 text-base font-semibold text-slate-900 dark:text-white">${esc(META[metaSel][0])}</h3><div>${META[metaSel][3]}</div>`;
 }
 
+function fillExporter(first){
+  const seen=new Set(),o=[];
+  D.forEach(d=>{if(!exportable(d)||seen.has(d.id))return;seen.add(d.id);o.push([d.id,`${d.id} — ${d.name}`])});
+  setOptions($("#eDs"),o,first?"litterfall":undefined);
+  fillExportLevels();
+}
+function fillExportLevels(){
+  const d=D.find(x=>x.id===$("#eDs").value),r=recordLevels(d),s=$("#eLvl"),old=s.value,ref=TYPES[d.t].ref;
+  setOptions(s,r.map(l=>[l,l+" — "+T.role[l].toLowerCase()]),r.includes(old)?old:(r.includes(ref)?ref:r[r.length-1]));
+  $("#eHint").textContent=T.e_hint(packageFiles(d.id).length,r.join(", "));
+}
 function drawStats(){
   const ids=new Set(D.filter(d=>d.id!=="—").map(d=>d.id));
   const V=[D.length,ids.size,D.filter(d=>d.ex).length,D.filter(d=>!d.ex&&d.lv.length).length];
@@ -176,13 +190,25 @@ function setLang(l,first){
   document.documentElement.lang=lang==="en"?"en":"pt-BR";document.title=T.title;
   document.querySelectorAll("[data-i]").forEach(e=>{const k=e.dataset.i,m=/^e(\d)$/.exec(k);e.innerHTML=m?`${T.sec} ${m[1]}`:T[k]});
   document.querySelectorAll("#langSwitch button").forEach(b=>b.setAttribute("aria-pressed",b.dataset.lang===lang));
-  drawStats();drawTypes();fillFilters();drawList();fillBuilder(first);drawTree();drawColl();drawMeta();drawNav();
+  drawStats();drawTypes();fillFilters();drawList();fillBuilder(first);fillExporter(first);drawTree();drawColl();drawMeta();drawNav();
   try{localStorage.setItem("af-lang",lang)}catch(e){}
 }
 ["q","fc","ft","fs"].forEach(i=>$("#"+i).addEventListener("input",()=>{openIdx=-1;drawList()}));
 $("#fDs").addEventListener("input",()=>{fillLevels();build()});
 ["fPlot","fUnit","fLvl","fPer"].forEach(i=>$("#"+i).addEventListener("input",build));
 document.querySelectorAll("#langSwitch button").forEach(b=>b.onclick=()=>setLang(b.dataset.lang));
+$("#eDs").addEventListener("input",fillExportLevels);
+$("#bDc").onclick=()=>dlDatacite($("#eDs").value,$("#eLvl").value);
+$("#bDd").onclick=()=>dlDictionary($("#eDs").value);
+$("#bPv").onclick=()=>dlProvenance($("#eDs").value);
+$("#bMf").onclick=()=>dlManifest($("#eDs").value,$("#eLvl").value);
+$("#bZip").onclick=()=>dlPackage($("#eDs").value);
+$("#bCsv").onclick=()=>dlListCsv(shown);
+$("#bJson").onclick=()=>dlListJson(shown);
+$("#fCopy").onclick=()=>{const b=$("#fCopy"),t=$("#fOut").textContent;
+  const done=()=>{b.textContent=T.copied;setTimeout(()=>{b.textContent=T.copy},1500)};
+  if(navigator.clipboard&&navigator.clipboard.writeText)navigator.clipboard.writeText(t).then(done,()=>{});
+  else{const a=document.createElement("textarea");a.value=t;document.body.append(a);a.select();try{document.execCommand("copy");done()}catch(e){}a.remove()}};
 addEventListener("scroll",spy,{passive:true});
 let init=new URLSearchParams(location.search).get("lang");
 if(!init){try{init=localStorage.getItem("af-lang")}catch(e){}}

@@ -24,7 +24,7 @@ def main():
         ["npx", "@tailwindcss/cli", "-i", str(SRC / "styles.css"), "-o", str(css_out), "--minify"],
         check=True, cwd=ROOT, shell=(sys.platform == "win32"),
     )
-    script = "\n".join(read(n) for n in ("helpers.js", "pt.js", "en.js", "ui.js", "logic.js"))
+    script = "\n".join(read(n) for n in ("helpers.js", "pt.js", "en.js", "ui.js", "export.js", "logic.js"))
     html = read("head.html").replace("/*CSS*/", io.open(css_out, encoding="utf-8").read())
     html += "<script>\n" + script + "</script>\n</body>\n</html>\n"
     io.open(ROOT / "index.html", "w", encoding="utf-8", newline="\n").write(html)

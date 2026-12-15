@@ -64,7 +64,7 @@
           <div><label class="lbl" for="fPer" data-i="l_per"></label><input class="inp font-mono" type="text" id="fPer" value="202701" maxlength="17"></div>
         </div>
         <div class="mt-6 overflow-hidden rounded-xl bg-slate-900 ring-1 ring-slate-800">
-          <div class="flex items-center gap-2 border-b border-slate-800 px-4 py-2 text-xs font-medium text-slate-400"><span class="h-2 w-2 rounded-full bg-emerald-400"></span><span data-i="term"></span></div>
+          <div class="flex items-center gap-2 border-b border-slate-800 px-4 py-2 text-xs font-medium text-slate-400"><span class="h-2 w-2 rounded-full bg-emerald-400"></span><span data-i="term"></span><button type="button" id="fCopy" class="ml-auto cursor-pointer rounded-md px-2 py-1 text-xs font-semibold text-slate-300 ring-1 ring-slate-700 transition ring-inset hover:bg-slate-800 hover:text-white focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-emerald-400" data-i="copy"></button></div>
           <div class="overflow-x-auto px-5 py-5 font-mono text-lg font-semibold whitespace-nowrap" id="fOut" aria-live="polite"></div>
           <div class="overflow-x-auto border-t border-slate-800 px-5 py-3 font-mono text-sm whitespace-nowrap text-slate-400" id="fPath"></div>
         </div>
@@ -103,6 +103,22 @@
       <div class="panel">
         <div class="grid gap-3 sm:grid-cols-2 xl:grid-cols-4" id="metaCards"></div>
         <div class="rich mt-5 rounded-xl border border-slate-200 p-6 text-sm leading-6 dark:border-slate-800" id="metaDetail"></div>
+        <div class="mt-5 rounded-xl border border-emerald-600/30 bg-emerald-50/40 p-6 dark:border-emerald-400/20 dark:bg-emerald-400/5" id="exporter">
+          <h3 class="h3" data-i="exp_h"></h3>
+          <p class="mt-1 max-w-3xl text-sm leading-6 text-slate-600 dark:text-slate-400" data-i="exp_d"></p>
+          <div class="mt-4 grid gap-4 sm:grid-cols-[minmax(0,2fr)_minmax(0,1fr)]">
+            <div><label class="lbl" for="eDs" data-i="l_ds"></label><select class="inp" id="eDs"></select></div>
+            <div><label class="lbl" for="eLvl" data-i="l_elv"></label><select class="inp" id="eLvl"></select></div>
+          </div>
+          <div class="mt-4 flex flex-wrap gap-2">
+            <button type="button" class="btn" id="bDc"><svg viewBox="0 0 20 20" fill="currentColor" class="h-4 w-4" aria-hidden="true"><path d="M10 3a.75.75 0 0 1 .75.75v6.69l2.22-2.22a.75.75 0 1 1 1.06 1.06l-3.5 3.5a.75.75 0 0 1-1.06 0l-3.5-3.5a.75.75 0 1 1 1.06-1.06l2.22 2.22V3.75A.75.75 0 0 1 10 3ZM4.5 14.25a.75.75 0 0 1 .75.75v.5c0 .14.11.25.25.25h9a.25.25 0 0 0 .25-.25V15a.75.75 0 0 1 1.5 0v.5A1.75 1.75 0 0 1 14.5 17.25h-9A1.75 1.75 0 0 1 3.75 15.5V15a.75.75 0 0 1 .75-.75Z"/></svg><span>datacite.json</span></button>
+            <button type="button" class="btn" id="bDd"><svg viewBox="0 0 20 20" fill="currentColor" class="h-4 w-4" aria-hidden="true"><path d="M10 3a.75.75 0 0 1 .75.75v6.69l2.22-2.22a.75.75 0 1 1 1.06 1.06l-3.5 3.5a.75.75 0 0 1-1.06 0l-3.5-3.5a.75.75 0 1 1 1.06-1.06l2.22 2.22V3.75A.75.75 0 0 1 10 3ZM4.5 14.25a.75.75 0 0 1 .75.75v.5c0 .14.11.25.25.25h9a.25.25 0 0 0 .25-.25V15a.75.75 0 0 1 1.5 0v.5A1.75 1.75 0 0 1 14.5 17.25h-9A1.75 1.75 0 0 1 3.75 15.5V15a.75.75 0 0 1 .75-.75Z"/></svg><span>data-dictionary.csv</span></button>
+            <button type="button" class="btn" id="bPv"><svg viewBox="0 0 20 20" fill="currentColor" class="h-4 w-4" aria-hidden="true"><path d="M10 3a.75.75 0 0 1 .75.75v6.69l2.22-2.22a.75.75 0 1 1 1.06 1.06l-3.5 3.5a.75.75 0 0 1-1.06 0l-3.5-3.5a.75.75 0 1 1 1.06-1.06l2.22 2.22V3.75A.75.75 0 0 1 10 3ZM4.5 14.25a.75.75 0 0 1 .75.75v.5c0 .14.11.25.25.25h9a.25.25 0 0 0 .25-.25V15a.75.75 0 0 1 1.5 0v.5A1.75 1.75 0 0 1 14.5 17.25h-9A1.75 1.75 0 0 1 3.75 15.5V15a.75.75 0 0 1 .75-.75Z"/></svg><span>provenance.json</span></button>
+            <button type="button" class="btn" id="bMf"><svg viewBox="0 0 20 20" fill="currentColor" class="h-4 w-4" aria-hidden="true"><path d="M10 3a.75.75 0 0 1 .75.75v6.69l2.22-2.22a.75.75 0 1 1 1.06 1.06l-3.5 3.5a.75.75 0 0 1-1.06 0l-3.5-3.5a.75.75 0 1 1 1.06-1.06l2.22 2.22V3.75A.75.75 0 0 1 10 3ZM4.5 14.25a.75.75 0 0 1 .75.75v.5c0 .14.11.25.25.25h9a.25.25 0 0 0 .25-.25V15a.75.75 0 0 1 1.5 0v.5A1.75 1.75 0 0 1 14.5 17.25h-9A1.75 1.75 0 0 1 3.75 15.5V15a.75.75 0 0 1 .75-.75Z"/></svg><span>MANIFEST.csv</span></button>
+            <button type="button" class="btn btn-primary" id="bZip"><svg viewBox="0 0 20 20" fill="currentColor" class="h-4 w-4" aria-hidden="true"><path d="M10 3a.75.75 0 0 1 .75.75v6.69l2.22-2.22a.75.75 0 1 1 1.06 1.06l-3.5 3.5a.75.75 0 0 1-1.06 0l-3.5-3.5a.75.75 0 1 1 1.06-1.06l2.22 2.22V3.75A.75.75 0 0 1 10 3ZM4.5 14.25a.75.75 0 0 1 .75.75v.5c0 .14.11.25.25.25h9a.25.25 0 0 0 .25-.25V15a.75.75 0 0 1 1.5 0v.5A1.75 1.75 0 0 1 14.5 17.25h-9A1.75 1.75 0 0 1 3.75 15.5V15a.75.75 0 0 1 .75-.75Z"/></svg><span data-i="b_zip"></span></button>
+          </div>
+          <p class="mt-3 text-xs leading-5 text-slate-500 dark:text-slate-400" id="eHint"></p>
+        </div>
       </div>
     </section>
 
@@ -117,9 +133,12 @@
         </div>
         <div class="flex items-center justify-between bg-slate-50 px-5 py-2.5 text-xs font-medium text-slate-500 dark:bg-slate-950/50 dark:text-slate-400">
           <span id="count" aria-live="polite"></span>
-          <span class="hidden sm:inline" data-i="list_leg"></span>
+          <span class="flex items-center gap-2"><span class="hidden md:inline" data-i="exp_list"></span>
+            <button type="button" class="btn btn-sm" id="bCsv"><svg viewBox="0 0 20 20" fill="currentColor" class="h-4 w-4" aria-hidden="true"><path d="M10 3a.75.75 0 0 1 .75.75v6.69l2.22-2.22a.75.75 0 1 1 1.06 1.06l-3.5 3.5a.75.75 0 0 1-1.06 0l-3.5-3.5a.75.75 0 1 1 1.06-1.06l2.22 2.22V3.75A.75.75 0 0 1 10 3ZM4.5 14.25a.75.75 0 0 1 .75.75v.5c0 .14.11.25.25.25h9a.25.25 0 0 0 .25-.25V15a.75.75 0 0 1 1.5 0v.5A1.75 1.75 0 0 1 14.5 17.25h-9A1.75 1.75 0 0 1 3.75 15.5V15a.75.75 0 0 1 .75-.75Z"/></svg><span>CSV</span></button>
+            <button type="button" class="btn btn-sm" id="bJson"><svg viewBox="0 0 20 20" fill="currentColor" class="h-4 w-4" aria-hidden="true"><path d="M10 3a.75.75 0 0 1 .75.75v6.69l2.22-2.22a.75.75 0 1 1 1.06 1.06l-3.5 3.5a.75.75 0 0 1-1.06 0l-3.5-3.5a.75.75 0 1 1 1.06-1.06l2.22 2.22V3.75A.75.75 0 0 1 10 3ZM4.5 14.25a.75.75 0 0 1 .75.75v.5c0 .14.11.25.25.25h9a.25.25 0 0 0 .25-.25V15a.75.75 0 0 1 1.5 0v.5A1.75 1.75 0 0 1 14.5 17.25h-9A1.75 1.75 0 0 1 3.75 15.5V15a.75.75 0 0 1 .75-.75Z"/></svg><span>JSON</span></button></span>
         </div>
         <div id="list" class="divide-y divide-slate-200 border-t border-slate-200 dark:divide-slate-800 dark:border-slate-800"></div>
+        <div class="border-t border-slate-200 px-5 py-2.5 text-xs text-slate-500 dark:border-slate-800 dark:text-slate-400" data-i="list_leg"></div>
       </div>
     </section>
 

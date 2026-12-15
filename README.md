@@ -15,6 +15,7 @@ The page is available in Portuguese and English (switch in the top-right corner,
 | `src/pt.js`, `src/en.js` | Content in Portuguese and English (levels, datasets, package tree, metadata layers) |
 | `src/ui.js` | Interface strings in both languages |
 | `src/logic.js`, `src/helpers.js` | Rendering and language switch |
+| `src/export.js` | File export: pre-configured metadata files, package template (.zip), filtered list (CSV/JSON) |
 | `src/styles.css` | Tailwind CSS entry file |
 | `build.py` | Compiles the CSS and assembles `index.html` |
 
