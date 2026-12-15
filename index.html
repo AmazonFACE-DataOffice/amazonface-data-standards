@@ -1,0 +1,746 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>AmazonFACE — Padronização dos dados (proposta)</title>
+<style>/*! tailwindcss v4.3.5 | MIT License | https://tailwindcss.com */
+@layer properties{@supports (((-webkit-hyphens:none)) and (not (margin-trim:block))) or ((-moz-orient:inline) and (not (color:rgb(from red r g b)))){*,:before,:after,::backdrop{--tw-space-y-reverse:0;--tw-divide-y-reverse:0;--tw-border-style:solid;--tw-leading:initial;--tw-font-weight:initial;--tw-tracking:initial;--tw-shadow:0 0 #0000;--tw-shadow-color:initial;--tw-shadow-alpha:100%;--tw-inset-shadow:0 0 #0000;--tw-inset-shadow-color:initial;--tw-inset-shadow-alpha:100%;--tw-ring-color:initial;--tw-ring-shadow:0 0 #0000;--tw-inset-ring-color:initial;--tw-inset-ring-shadow:0 0 #0000;--tw-ring-inset:initial;--tw-ring-offset-width:0px;--tw-ring-offset-color:#fff;--tw-ring-offset-shadow:0 0 #0000;--tw-backdrop-blur:initial;--tw-backdrop-brightness:initial;--tw-backdrop-contrast:initial;--tw-backdrop-grayscale:initial;--tw-backdrop-hue-rotate:initial;--tw-backdrop-invert:initial;--tw-backdrop-opacity:initial;--tw-backdrop-saturate:initial;--tw-backdrop-sepia:initial;--tw-translate-x:0;--tw-translate-y:0;--tw-translate-z:0;--tw-outline-style:solid}}}@layer theme{:root,:host{--font-sans:"Segoe UI Variable Text", "Segoe UI", system-ui, -apple-system, Roboto, "Helvetica Neue", Arial, sans-serif;--font-mono:"Cascadia Mono", "Cascadia Code", Consolas, ui-monospace, Menlo, monospace;--color-orange-300:oklch(83.7% .128 66.29);--color-orange-400:oklch(75% .183 55.934);--color-amber-50:oklch(98.7% .022 95.277);--color-amber-100:oklch(96.2% .059 95.617);--color-amber-200:oklch(92.4% .12 95.746);--color-amber-300:oklch(87.9% .169 91.605);--color-amber-400:oklch(82.8% .189 84.429);--color-amber-500:oklch(76.9% .188 70.08);--color-amber-600:oklch(66.6% .179 58.318);--color-amber-800:oklch(47.3% .137 46.201);--color-amber-950:oklch(27.9% .077 45.635);--color-emerald-50:oklch(97.9% .021 166.113);--color-emerald-300:oklch(84.5% .143 164.978);--color-emerald-400:oklch(76.5% .177 163.223);--color-emerald-500:oklch(69.6% .17 162.48);--color-emerald-600:oklch(59.6% .145 163.225);--color-emerald-700:oklch(50.8% .118 165.612);--color-emerald-800:oklch(43.2% .095 166.913);--color-sky-300:oklch(82.8% .111 230.318);--color-sky-400:oklch(74.6% .16 232.661);--color-violet-300:oklch(81.1% .111 293.571);--color-violet-400:oklch(70.2% .183 293.541);--color-fuchsia-300:oklch(83.3% .145 321.434);--color-fuchsia-400:oklch(74% .238 322.16);--color-rose-300:oklch(81% .117 11.638);--color-rose-400:oklch(71.2% .194 13.428);--color-slate-50:oklch(98.4% .003 247.858);--color-slate-100:oklch(96.8% .007 247.896);--color-slate-200:oklch(92.9% .013 255.508);--color-slate-300:oklch(86.9% .022 252.894);--color-slate-400:oklch(70.4% .04 256.788);--color-slate-500:oklch(55.4% .046 257.417);--color-slate-600:oklch(44.6% .043 257.281);--color-slate-700:oklch(37.2% .044 257.287);--color-slate-800:oklch(27.9% .041 260.031);--color-slate-900:oklch(20.8% .042 265.755);--color-slate-950:oklch(12.9% .042 264.695);--color-black:#000;--color-white:#fff;--spacing:.25rem;--container-3xl:48rem;--container-7xl:80rem;--text-xs:.75rem;--text-xs--line-height:calc(1 / .75);--text-sm:.875rem;--text-sm--line-height:calc(1.25 / .875);--text-base:1rem;--text-base--line-height:calc(1.5 / 1);--text-lg:1.125rem;--text-lg--line-height:calc(1.75 / 1.125);--text-2xl:1.5rem;--text-2xl--line-height:calc(2 / 1.5);--text-3xl:1.875rem;--text-3xl--line-height:calc(2.25 / 1.875);--text-4xl:2.25rem;--text-4xl--line-height:calc(2.5 / 2.25);--font-weight-medium:500;--font-weight-semibold:600;--font-weight-bold:700;--tracking-tight:-.025em;--tracking-wide:.025em;--tracking-wider:.05em;--radius-md:.375rem;--radius-lg:.5rem;--radius-xl:.75rem;--radius-2xl:1rem;--default-transition-duration:.15s;--default-transition-timing-function:cubic-bezier(.4, 0, .2, 1);--default-font-family:var(--font-sans);--default-mono-font-family:var(--font-mono)}}@layer base{*,:after,:before,::backdrop{box-sizing:border-box;border:0 solid;margin:0;padding:0}::file-selector-button{box-sizing:border-box;border:0 solid;margin:0;padding:0}html,:host{-webkit-text-size-adjust:100%;tab-size:4;line-height:1.5;font-family:var(--default-font-family,-apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", "Noto Sans", Arial, sans-serif, "Apple Color Emoji", "Segoe UI Emoji", "Segoe UI Symbol", "Noto Color Emoji");font-feature-settings:var(--default-font-feature-settings,normal);font-variation-settings:var(--default-font-variation-settings,normal);-webkit-tap-highlight-color:transparent}hr{height:0;color:inherit;border-top-width:1px}abbr:where([title]){-webkit-text-decoration:underline dotted;text-decoration:underline dotted}h1,h2,h3,h4,h5,h6{font-size:inherit;font-weight:inherit}a{color:inherit;-webkit-text-decoration:inherit;-webkit-text-decoration:inherit;-webkit-text-decoration:inherit;text-decoration:inherit}b,strong{font-weight:bolder}code,kbd,samp,pre{font-family:var(--default-mono-font-family,ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, "Liberation Mono", "Courier New", monospace);font-feature-settings:var(--default-mono-font-feature-settings,normal);font-variation-settings:var(--default-mono-font-variation-settings,normal);font-size:1em}small{font-size:80%}sub,sup{vertical-align:baseline;font-size:75%;line-height:0;position:relative}sub{bottom:-.25em}sup{top:-.5em}table{text-indent:0;border-color:inherit;border-collapse:collapse}:-moz-focusring:where(:not(iframe)){outline:auto}progress{vertical-align:baseline}summary{display:list-item}ol,ul,menu{list-style:none}img,svg,video,canvas,audio,iframe,embed,object{vertical-align:middle;display:block}img,video{max-width:100%;height:auto}button,input,select,optgroup,textarea{font:inherit;font-feature-settings:inherit;font-variation-settings:inherit;letter-spacing:inherit;color:inherit;opacity:1;background-color:#0000;border-radius:0}::file-selector-button{font:inherit;font-feature-settings:inherit;font-variation-settings:inherit;letter-spacing:inherit;color:inherit;opacity:1;background-color:#0000;border-radius:0}:where(select:is([multiple],[size])) optgroup{font-weight:bolder}:where(select:is([multiple],[size])) optgroup option{padding-inline-start:20px}::file-selector-button{margin-inline-end:4px}::placeholder{opacity:1}@supports (not ((-webkit-appearance:-apple-pay-button))) or (contain-intrinsic-size:1px){::placeholder{color:currentColor}@supports (color:color-mix(in lab, red, red)){::placeholder{color:color-mix(in oklab, currentcolor 50%, transparent)}}}textarea{resize:vertical}::-webkit-search-decoration{-webkit-appearance:none}::-webkit-date-and-time-value{min-height:1lh;text-align:inherit}::-webkit-datetime-edit{display:inline-flex}::-webkit-datetime-edit-fields-wrapper{padding:0}::-webkit-datetime-edit{padding-block:0}::-webkit-datetime-edit-year-field{padding-block:0}::-webkit-datetime-edit-month-field{padding-block:0}::-webkit-datetime-edit-day-field{padding-block:0}::-webkit-datetime-edit-hour-field{padding-block:0}::-webkit-datetime-edit-minute-field{padding-block:0}::-webkit-datetime-edit-second-field{padding-block:0}::-webkit-datetime-edit-millisecond-field{padding-block:0}::-webkit-datetime-edit-meridiem-field{padding-block:0}::-webkit-calendar-picker-indicator{line-height:1}:-moz-ui-invalid{box-shadow:none}button,input:where([type=button],[type=reset],[type=submit]){appearance:button}::file-selector-button{appearance:button}::-webkit-inner-spin-button{height:auto}::-webkit-outer-spin-button{height:auto}[hidden]:where(:not([hidden=until-found])){display:none!important}html{scroll-behavior:smooth}section{scroll-margin-top:5rem}}@layer components{.eyebrow{font-size:var(--text-xs);line-height:var(--tw-leading,var(--text-xs--line-height));--tw-font-weight:var(--font-weight-semibold);font-weight:var(--font-weight-semibold);--tw-tracking:var(--tracking-wider);letter-spacing:var(--tracking-wider);color:var(--color-emerald-700);text-transform:uppercase}@media (prefers-color-scheme:dark){.eyebrow{color:var(--color-emerald-400)}}.h2{margin-top:var(--spacing);font-size:var(--text-2xl);line-height:var(--tw-leading,var(--text-2xl--line-height));--tw-font-weight:var(--font-weight-semibold);font-weight:var(--font-weight-semibold);--tw-tracking:var(--tracking-tight);letter-spacing:var(--tracking-tight);color:var(--color-slate-900)}@media (prefers-color-scheme:dark){.h2{color:var(--color-white)}}.h3{font-size:var(--text-sm);line-height:var(--tw-leading,var(--text-sm--line-height));--tw-font-weight:var(--font-weight-semibold);font-weight:var(--font-weight-semibold);color:var(--color-slate-900)}@media (prefers-color-scheme:dark){.h3{color:var(--color-white)}}.sub{margin-top:calc(var(--spacing) * 2);max-width:var(--container-3xl);font-size:var(--text-sm);line-height:var(--tw-leading,var(--text-sm--line-height));--tw-leading:calc(var(--spacing) * 6);line-height:calc(var(--spacing) * 6);color:var(--color-slate-600)}@media (prefers-color-scheme:dark){.sub{color:var(--color-slate-400)}}.panel{margin-top:calc(var(--spacing) * 6);border-radius:var(--radius-2xl);border-style:var(--tw-border-style);border-width:1px;border-color:var(--color-slate-200);background-color:var(--color-white);padding:calc(var(--spacing) * 6);--tw-shadow:0 1px 3px 0 var(--tw-shadow-color,#0000001a), 0 1px 2px -1px var(--tw-shadow-color,#0000001a);box-shadow:var(--tw-inset-shadow), var(--tw-inset-ring-shadow), var(--tw-ring-offset-shadow), var(--tw-ring-shadow), var(--tw-shadow)}@media (prefers-color-scheme:dark){.panel{border-color:var(--color-slate-800);background-color:var(--color-slate-900)}}.lbl{margin-bottom:calc(var(--spacing) * 1.5);font-size:var(--text-xs);line-height:var(--tw-leading,var(--text-xs--line-height));--tw-font-weight:var(--font-weight-medium);font-weight:var(--font-weight-medium);color:var(--color-slate-600);display:block}@media (prefers-color-scheme:dark){.lbl{color:var(--color-slate-400)}}.inp{border-radius:var(--radius-lg);border-style:var(--tw-border-style);border-width:1px;border-color:var(--color-slate-300);background-color:var(--color-white);width:100%;padding-inline:calc(var(--spacing) * 3);padding-block:calc(var(--spacing) * 2);font-size:var(--text-sm);line-height:var(--tw-leading,var(--text-sm--line-height));color:var(--color-slate-900);--tw-shadow:0 1px 3px 0 var(--tw-shadow-color,#0000001a), 0 1px 2px -1px var(--tw-shadow-color,#0000001a);box-shadow:var(--tw-inset-shadow), var(--tw-inset-ring-shadow), var(--tw-ring-offset-shadow), var(--tw-ring-shadow), var(--tw-shadow);display:block}.inp:focus{border-color:var(--color-emerald-600);--tw-ring-shadow:var(--tw-ring-inset, ) 0 0 0 calc(2px + var(--tw-ring-offset-width)) var(--tw-ring-color,currentcolor);box-shadow:var(--tw-inset-shadow), var(--tw-inset-ring-shadow), var(--tw-ring-offset-shadow), var(--tw-ring-shadow), var(--tw-shadow);--tw-ring-color:#00976733}@supports (color:color-mix(in lab, red, red)){.inp:focus{--tw-ring-color:color-mix(in oklab, var(--color-emerald-600) 20%, transparent)}}.inp:focus{--tw-outline-style:none;outline-style:none}@media (prefers-color-scheme:dark){.inp{border-color:var(--color-slate-700);background-color:var(--color-slate-950);color:var(--color-slate-100)}}.c,.rich code{background-color:var(--color-slate-100);padding-inline:calc(var(--spacing) * 1.5);padding-block:calc(var(--spacing) * .5);font-family:var(--font-mono);color:var(--color-slate-800);border-radius:.25rem;font-size:.85em}@media (prefers-color-scheme:dark){.c,.rich code{background-color:var(--color-slate-800);color:var(--color-slate-200)}}.callout-info{margin-top:calc(var(--spacing) * 5);border-radius:var(--radius-lg);border-style:var(--tw-border-style);border-width:1px;border-color:var(--color-slate-200);background-color:var(--color-slate-50);padding-inline:calc(var(--spacing) * 4);padding-block:calc(var(--spacing) * 3);font-size:var(--text-sm);line-height:var(--tw-leading,var(--text-sm--line-height));--tw-leading:calc(var(--spacing) * 6);line-height:calc(var(--spacing) * 6);color:var(--color-slate-700)}@media (prefers-color-scheme:dark){.callout-info{border-color:var(--color-slate-800);background-color:var(--color-slate-950);color:var(--color-slate-300)}}.callout-warn{margin-top:calc(var(--spacing) * 4);border-radius:var(--radius-lg);border-style:var(--tw-border-style);border-width:1px;border-color:var(--color-amber-200);background-color:var(--color-amber-50);padding-inline:calc(var(--spacing) * 4);padding-block:calc(var(--spacing) * 3);font-size:var(--text-sm);line-height:var(--tw-leading,var(--text-sm--line-height));--tw-leading:calc(var(--spacing) * 6);line-height:calc(var(--spacing) * 6);color:var(--color-amber-950)}@media (prefers-color-scheme:dark){.callout-warn{border-color:#fcbb0033}@supports (color:color-mix(in lab, red, red)){.callout-warn{border-color:color-mix(in oklab, var(--color-amber-400) 20%, transparent)}}.callout-warn{background-color:#fcbb000d}@supports (color:color-mix(in lab, red, red)){.callout-warn{background-color:color-mix(in oklab, var(--color-amber-400) 5%, transparent)}}.callout-warn{color:var(--color-amber-100)}}.callout-info strong,.callout-warn strong{--tw-font-weight:var(--font-weight-semibold);font-weight:var(--font-weight-semibold)}.rich ul,.lst{margin-top:calc(var(--spacing) * 3);list-style-type:disc}:where(:is(.rich ul,.lst)>:not(:last-child)){--tw-space-y-reverse:0;margin-block-start:calc(calc(var(--spacing) * 1.5) * var(--tw-space-y-reverse));margin-block-end:calc(calc(var(--spacing) * 1.5) * calc(1 - var(--tw-space-y-reverse)))}.rich ul,.lst{padding-left:calc(var(--spacing) * 5);font-size:var(--text-sm);line-height:var(--tw-leading,var(--text-sm--line-height));--tw-leading:calc(var(--spacing) * 6);line-height:calc(var(--spacing) * 6)}.rich b{--tw-font-weight:var(--font-weight-semibold);font-weight:var(--font-weight-semibold);color:var(--color-slate-900)}@media (prefers-color-scheme:dark){.rich b{color:var(--color-white)}}.tblwrap{margin-top:calc(var(--spacing) * 3);border-radius:var(--radius-xl);border-style:var(--tw-border-style);border-width:1px;border-color:var(--color-slate-200);overflow-x:auto}@media (prefers-color-scheme:dark){.tblwrap{border-color:var(--color-slate-800)}}.tbl{text-align:left;width:100%;font-size:var(--text-sm);line-height:var(--tw-leading,var(--text-sm--line-height))}.tbl th{background-color:var(--color-slate-50);padding-inline:calc(var(--spacing) * 4);padding-block:calc(var(--spacing) * 2.5);font-size:var(--text-xs);line-height:var(--tw-leading,var(--text-xs--line-height));--tw-font-weight:var(--font-weight-semibold);font-weight:var(--font-weight-semibold);--tw-tracking:var(--tracking-wide);letter-spacing:var(--tracking-wide);color:var(--color-slate-500);text-transform:uppercase}@media (prefers-color-scheme:dark){.tbl th{background-color:var(--color-slate-950);color:var(--color-slate-400)}}.tbl td{border-top-style:var(--tw-border-style);border-top-width:1px;border-color:var(--color-slate-200);padding-inline:calc(var(--spacing) * 4);padding-block:calc(var(--spacing) * 3);vertical-align:top}@media (prefers-color-scheme:dark){.tbl td{border-color:var(--color-slate-800)}}.langbtn{cursor:pointer;align-items:center;gap:calc(var(--spacing) * 1.5);border-radius:var(--radius-md);padding-inline:calc(var(--spacing) * 2);padding-block:var(--spacing);font-size:var(--text-xs);line-height:var(--tw-leading,var(--text-xs--line-height));--tw-font-weight:var(--font-weight-semibold);font-weight:var(--font-weight-semibold);color:var(--color-slate-500);transition-property:color,background-color,border-color,outline-color,text-decoration-color,fill,stroke,--tw-gradient-from,--tw-gradient-via,--tw-gradient-to,opacity,box-shadow,transform,translate,scale,rotate,filter,-webkit-backdrop-filter,backdrop-filter,display,content-visibility,overlay,pointer-events;transition-timing-function:var(--tw-ease,var(--default-transition-timing-function));transition-duration:var(--tw-duration,var(--default-transition-duration));display:inline-flex}@media (hover:hover){.langbtn:hover{color:var(--color-slate-900)}}.langbtn:focus-visible{outline-style:var(--tw-outline-style);outline-offset:2px;outline-width:2px;outline-color:var(--color-emerald-600)}@media (prefers-color-scheme:dark){.langbtn{color:var(--color-slate-400)}@media (hover:hover){.langbtn:hover{color:var(--color-white)}}}.langbtn[aria-pressed=true]{background-color:var(--color-white);color:var(--color-slate-900);--tw-shadow:0 1px 3px 0 var(--tw-shadow-color,#0000001a), 0 1px 2px -1px var(--tw-shadow-color,#0000001a);--tw-ring-shadow:var(--tw-ring-inset, ) 0 0 0 calc(1px + var(--tw-ring-offset-width)) var(--tw-ring-color,currentcolor);box-shadow:var(--tw-inset-shadow), var(--tw-inset-ring-shadow), var(--tw-ring-offset-shadow), var(--tw-ring-shadow), var(--tw-shadow);--tw-ring-color:var(--color-slate-200)}@media (prefers-color-scheme:dark){.langbtn[aria-pressed=true]{background-color:var(--color-slate-950);color:var(--color-white);--tw-ring-color:var(--color-slate-700)}}.langbtn[aria-pressed=false] svg{opacity:.6}}@layer utilities{.relative{position:relative}.sticky{position:sticky}.top-0{top:0}.z-10{z-index:10}.-mx-6{margin-inline:calc(var(--spacing) * -6)}.mx-auto{margin-inline:auto}.mt-0{margin-top:0}.mt-0\.5{margin-top:calc(var(--spacing) * .5)}.mt-1{margin-top:var(--spacing)}.mt-1\.5{margin-top:calc(var(--spacing) * 1.5)}.mt-2{margin-top:calc(var(--spacing) * 2)}.mt-3{margin-top:calc(var(--spacing) * 3)}.mt-4{margin-top:calc(var(--spacing) * 4)}.mt-5{margin-top:calc(var(--spacing) * 5)}.mt-6{margin-top:calc(var(--spacing) * 6)}.mt-8{margin-top:calc(var(--spacing) * 8)}.mb-2{margin-bottom:calc(var(--spacing) * 2)}.ml-1{margin-left:var(--spacing)}.ml-2{margin-left:calc(var(--spacing) * 2)}.ml-auto{margin-left:auto}.block{display:block}.flex{display:flex}.grid{display:grid}.hidden{display:none}.inline-flex{display:inline-flex}.table{display:table}.h-1\.5{height:calc(var(--spacing) * 1.5)}.h-2{height:calc(var(--spacing) * 2)}.h-3\.5{height:calc(var(--spacing) * 3.5)}.h-6{height:calc(var(--spacing) * 6)}.h-9{height:calc(var(--spacing) * 9)}.h-10{height:calc(var(--spacing) * 10)}.w-1\.5{width:calc(var(--spacing) * 1.5)}.w-2{width:calc(var(--spacing) * 2)}.w-5{width:calc(var(--spacing) * 5)}.w-8{width:calc(var(--spacing) * 8)}.w-10{width:calc(var(--spacing) * 10)}.w-full{width:100%}.max-w-3xl{max-width:var(--container-3xl)}.max-w-7xl{max-width:var(--container-7xl)}.min-w-9{min-width:calc(var(--spacing) * 9)}.shrink-0{flex-shrink:0}.rotate-90{rotate:90deg}.cursor-pointer{cursor:pointer}.grid-cols-2{grid-template-columns:repeat(2,minmax(0,1fr))}.grid-cols-\[3\.5rem_minmax\(0\,1fr\)_auto\]{grid-template-columns:3.5rem minmax(0,1fr) auto}.flex-col{flex-direction:column}.flex-wrap{flex-wrap:wrap}.items-center{align-items:center}.items-start{align-items:flex-start}.justify-between{justify-content:space-between}.justify-center{justify-content:center}.gap-1{gap:var(--spacing)}.gap-1\.5{gap:calc(var(--spacing) * 1.5)}.gap-2{gap:calc(var(--spacing) * 2)}.gap-3{gap:calc(var(--spacing) * 3)}.gap-4{gap:calc(var(--spacing) * 4)}.gap-5{gap:calc(var(--spacing) * 5)}.gap-6{gap:calc(var(--spacing) * 6)}:where(.space-y-1\.5>:not(:last-child)){--tw-space-y-reverse:0;margin-block-start:calc(calc(var(--spacing) * 1.5) * var(--tw-space-y-reverse));margin-block-end:calc(calc(var(--spacing) * 1.5) * calc(1 - var(--tw-space-y-reverse)))}:where(.space-y-14>:not(:last-child)){--tw-space-y-reverse:0;margin-block-start:calc(calc(var(--spacing) * 14) * var(--tw-space-y-reverse));margin-block-end:calc(calc(var(--spacing) * 14) * calc(1 - var(--tw-space-y-reverse)))}.gap-x-6{column-gap:calc(var(--spacing) * 6)}.gap-y-2{row-gap:calc(var(--spacing) * 2)}.gap-y-2\.5{row-gap:calc(var(--spacing) * 2.5)}.gap-y-3{row-gap:calc(var(--spacing) * 3)}:where(.divide-y>:not(:last-child)){--tw-divide-y-reverse:0;border-bottom-style:var(--tw-border-style);border-top-style:var(--tw-border-style);border-top-width:calc(1px * var(--tw-divide-y-reverse));border-bottom-width:calc(1px * calc(1 - var(--tw-divide-y-reverse)))}:where(.divide-slate-200>:not(:last-child)){border-color:var(--color-slate-200)}.truncate{text-overflow:ellipsis;white-space:nowrap;overflow:hidden}.overflow-hidden{overflow:hidden}.overflow-x-auto{overflow-x:auto}.rounded{border-radius:.25rem}.rounded-\[2px\]{border-radius:2px}.rounded-full{border-radius:2147483647px}.rounded-lg{border-radius:var(--radius-lg)}.rounded-md{border-radius:var(--radius-md)}.rounded-xl{border-radius:var(--radius-xl)}.border{border-style:var(--tw-border-style);border-width:1px}.border-t{border-top-style:var(--tw-border-style);border-top-width:1px}.border-b{border-bottom-style:var(--tw-border-style);border-bottom-width:1px}.border-dashed{--tw-border-style:dashed;border-style:dashed}.border-emerald-600{border-color:var(--color-emerald-600)}.border-slate-200{border-color:var(--color-slate-200)}.border-slate-300{border-color:var(--color-slate-300)}.border-slate-800{border-color:var(--color-slate-800)}.bg-amber-50{background-color:var(--color-amber-50)}.bg-amber-400{background-color:var(--color-amber-400)}.bg-amber-500{background-color:var(--color-amber-500)}.bg-emerald-50{background-color:var(--color-emerald-50)}.bg-emerald-50\/50{background-color:#ecfdf580}@supports (color:color-mix(in lab, red, red)){.bg-emerald-50\/50{background-color:color-mix(in oklab, var(--color-emerald-50) 50%, transparent)}}.bg-emerald-400{background-color:var(--color-emerald-400)}.bg-emerald-500{background-color:var(--color-emerald-500)}.bg-emerald-700{background-color:var(--color-emerald-700)}.bg-fuchsia-400{background-color:var(--color-fuchsia-400)}.bg-orange-400{background-color:var(--color-orange-400)}.bg-rose-400{background-color:var(--color-rose-400)}.bg-sky-400{background-color:var(--color-sky-400)}.bg-slate-50{background-color:var(--color-slate-50)}.bg-slate-50\/95{background-color:#f8fafcf2}@supports (color:color-mix(in lab, red, red)){.bg-slate-50\/95{background-color:color-mix(in oklab, var(--color-slate-50) 95%, transparent)}}.bg-slate-100{background-color:var(--color-slate-100)}.bg-slate-200{background-color:var(--color-slate-200)}.bg-slate-400{background-color:var(--color-slate-400)}.bg-slate-900{background-color:var(--color-slate-900)}.bg-violet-400{background-color:var(--color-violet-400)}.bg-white{background-color:var(--color-white)}.p-0{padding:0}.p-1{padding:var(--spacing)}.p-2{padding:calc(var(--spacing) * 2)}.p-4{padding:calc(var(--spacing) * 4)}.p-5{padding:calc(var(--spacing) * 5)}.p-6{padding:calc(var(--spacing) * 6)}.px-2{padding-inline:calc(var(--spacing) * 2)}.px-2\.5{padding-inline:calc(var(--spacing) * 2.5)}.px-3{padding-inline:calc(var(--spacing) * 3)}.px-4{padding-inline:calc(var(--spacing) * 4)}.px-5{padding-inline:calc(var(--spacing) * 5)}.px-6{padding-inline:calc(var(--spacing) * 6)}.py-0\.5{padding-block:calc(var(--spacing) * .5)}.py-1{padding-block:var(--spacing)}.py-1\.5{padding-block:calc(var(--spacing) * 1.5)}.py-2{padding-block:calc(var(--spacing) * 2)}.py-2\.5{padding-block:calc(var(--spacing) * 2.5)}.py-3{padding-block:calc(var(--spacing) * 3)}.py-3\.5{padding-block:calc(var(--spacing) * 3.5)}.py-5{padding-block:calc(var(--spacing) * 5)}.py-8{padding-block:calc(var(--spacing) * 8)}.py-10{padding-block:calc(var(--spacing) * 10)}.pt-4{padding-top:calc(var(--spacing) * 4)}.pt-5{padding-top:calc(var(--spacing) * 5)}.pb-24{padding-bottom:calc(var(--spacing) * 24)}.text-center{text-align:center}.text-left{text-align:left}.align-middle{vertical-align:middle}.font-mono{font-family:var(--font-mono)}.text-2xl{font-size:var(--text-2xl);line-height:var(--tw-leading,var(--text-2xl--line-height))}.text-3xl{font-size:var(--text-3xl);line-height:var(--tw-leading,var(--text-3xl--line-height))}.text-base{font-size:var(--text-base);line-height:var(--tw-leading,var(--text-base--line-height))}.text-lg{font-size:var(--text-lg);line-height:var(--tw-leading,var(--text-lg--line-height))}.text-sm{font-size:var(--text-sm);line-height:var(--tw-leading,var(--text-sm--line-height))}.text-xs{font-size:var(--text-xs);line-height:var(--tw-leading,var(--text-xs--line-height))}.text-\[11px\]{font-size:11px}.leading-5{--tw-leading:calc(var(--spacing) * 5);line-height:calc(var(--spacing) * 5)}.leading-6{--tw-leading:calc(var(--spacing) * 6);line-height:calc(var(--spacing) * 6)}.leading-7{--tw-leading:calc(var(--spacing) * 7);line-height:calc(var(--spacing) * 7)}.font-bold{--tw-font-weight:var(--font-weight-bold);font-weight:var(--font-weight-bold)}.font-medium{--tw-font-weight:var(--font-weight-medium);font-weight:var(--font-weight-medium)}.font-semibold{--tw-font-weight:var(--font-weight-semibold);font-weight:var(--font-weight-semibold)}.tracking-tight{--tw-tracking:var(--tracking-tight);letter-spacing:var(--tracking-tight)}.tracking-wide{--tw-tracking:var(--tracking-wide);letter-spacing:var(--tracking-wide)}.tracking-wider{--tw-tracking:var(--tracking-wider);letter-spacing:var(--tracking-wider)}.whitespace-nowrap{white-space:nowrap}.whitespace-pre{white-space:pre}.text-amber-300{color:var(--color-amber-300)}.text-amber-800{color:var(--color-amber-800)}.text-emerald-300{color:var(--color-emerald-300)}.text-emerald-600{color:var(--color-emerald-600)}.text-emerald-700{color:var(--color-emerald-700)}.text-emerald-800{color:var(--color-emerald-800)}.text-fuchsia-300{color:var(--color-fuchsia-300)}.text-orange-300{color:var(--color-orange-300)}.text-rose-300{color:var(--color-rose-300)}.text-sky-300{color:var(--color-sky-300)}.text-slate-200{color:var(--color-slate-200)}.text-slate-300{color:var(--color-slate-300)}.text-slate-400{color:var(--color-slate-400)}.text-slate-500{color:var(--color-slate-500)}.text-slate-600{color:var(--color-slate-600)}.text-slate-700{color:var(--color-slate-700)}.text-slate-900{color:var(--color-slate-900)}.text-violet-300{color:var(--color-violet-300)}.text-white{color:var(--color-white)}.uppercase{text-transform:uppercase}.italic{font-style:italic}.underline{text-decoration-line:underline}.decoration-emerald-600\/30{text-decoration-color:#0097674d}@supports (color:color-mix(in lab, red, red)){.decoration-emerald-600\/30{-webkit-text-decoration-color:color-mix(in oklab, var(--color-emerald-600) 30%, transparent);-webkit-text-decoration-color:color-mix(in oklab, var(--color-emerald-600) 30%, transparent);text-decoration-color:color-mix(in oklab, var(--color-emerald-600) 30%, transparent)}}.underline-offset-2{text-underline-offset:2px}.antialiased{-webkit-font-smoothing:antialiased;-moz-osx-font-smoothing:grayscale}.shadow-sm{--tw-shadow:0 1px 3px 0 var(--tw-shadow-color,#0000001a), 0 1px 2px -1px var(--tw-shadow-color,#0000001a);box-shadow:var(--tw-inset-shadow), var(--tw-inset-ring-shadow), var(--tw-ring-offset-shadow), var(--tw-ring-shadow), var(--tw-shadow)}.ring-1{--tw-ring-shadow:var(--tw-ring-inset, ) 0 0 0 calc(1px + var(--tw-ring-offset-width)) var(--tw-ring-color,currentcolor);box-shadow:var(--tw-inset-shadow), var(--tw-inset-ring-shadow), var(--tw-ring-offset-shadow), var(--tw-ring-shadow), var(--tw-shadow)}.ring-2{--tw-ring-shadow:var(--tw-ring-inset, ) 0 0 0 calc(2px + var(--tw-ring-offset-width)) var(--tw-ring-color,currentcolor);box-shadow:var(--tw-inset-shadow), var(--tw-inset-ring-shadow), var(--tw-ring-offset-shadow), var(--tw-ring-shadow), var(--tw-shadow)}.ring-amber-600\/20{--tw-ring-color:#dd740033}@supports (color:color-mix(in lab, red, red)){.ring-amber-600\/20{--tw-ring-color:color-mix(in oklab, var(--color-amber-600) 20%, transparent)}}.ring-black\/10{--tw-ring-color:#0000001a}@supports (color:color-mix(in lab, red, red)){.ring-black\/10{--tw-ring-color:color-mix(in oklab, var(--color-black) 10%, transparent)}}.ring-emerald-600{--tw-ring-color:var(--color-emerald-600)}.ring-emerald-600\/20{--tw-ring-color:#00976733}@supports (color:color-mix(in lab, red, red)){.ring-emerald-600\/20{--tw-ring-color:color-mix(in oklab, var(--color-emerald-600) 20%, transparent)}}.ring-slate-200{--tw-ring-color:var(--color-slate-200)}.ring-slate-300{--tw-ring-color:var(--color-slate-300)}.ring-slate-500\/10{--tw-ring-color:#62748e1a}@supports (color:color-mix(in lab, red, red)){.ring-slate-500\/10{--tw-ring-color:color-mix(in oklab, var(--color-slate-500) 10%, transparent)}}.ring-slate-800{--tw-ring-color:var(--color-slate-800)}.ring-white\/60{--tw-ring-color:#fff9}@supports (color:color-mix(in lab, red, red)){.ring-white\/60{--tw-ring-color:color-mix(in oklab, var(--color-white) 60%, transparent)}}.backdrop-blur{--tw-backdrop-blur:blur(8px);-webkit-backdrop-filter:var(--tw-backdrop-blur, ) var(--tw-backdrop-brightness, ) var(--tw-backdrop-contrast, ) var(--tw-backdrop-grayscale, ) var(--tw-backdrop-hue-rotate, ) var(--tw-backdrop-invert, ) var(--tw-backdrop-opacity, ) var(--tw-backdrop-saturate, ) var(--tw-backdrop-sepia, );backdrop-filter:var(--tw-backdrop-blur, ) var(--tw-backdrop-brightness, ) var(--tw-backdrop-contrast, ) var(--tw-backdrop-grayscale, ) var(--tw-backdrop-hue-rotate, ) var(--tw-backdrop-invert, ) var(--tw-backdrop-opacity, ) var(--tw-backdrop-saturate, ) var(--tw-backdrop-sepia, )}.transition{transition-property:color,background-color,border-color,outline-color,text-decoration-color,fill,stroke,--tw-gradient-from,--tw-gradient-via,--tw-gradient-to,opacity,box-shadow,transform,translate,scale,rotate,filter,-webkit-backdrop-filter,backdrop-filter,display,content-visibility,overlay,pointer-events;transition-timing-function:var(--tw-ease,var(--default-transition-timing-function));transition-duration:var(--tw-duration,var(--default-transition-duration))}.ring-inset{--tw-ring-inset:inset}@media (hover:hover){:is(:where(.group):hover .group-hover\:translate-x-0\.5){--tw-translate-x:calc(var(--spacing) * .5);translate:var(--tw-translate-x) var(--tw-translate-y)}:is(:where(.group):hover .group-hover\:text-emerald-600){color:var(--color-emerald-600)}.hover\:border-emerald-600:hover{border-color:var(--color-emerald-600)}.hover\:border-slate-300:hover{border-color:var(--color-slate-300)}.hover\:bg-slate-50:hover{background-color:var(--color-slate-50)}.hover\:bg-slate-100:hover{background-color:var(--color-slate-100)}.hover\:bg-white:hover{background-color:var(--color-white)}.hover\:text-slate-900:hover{color:var(--color-slate-900)}.hover\:decoration-emerald-600:hover{-webkit-text-decoration-color:var(--color-emerald-600);-webkit-text-decoration-color:var(--color-emerald-600);text-decoration-color:var(--color-emerald-600)}.hover\:shadow-sm:hover{--tw-shadow:0 1px 3px 0 var(--tw-shadow-color,#0000001a), 0 1px 2px -1px var(--tw-shadow-color,#0000001a);box-shadow:var(--tw-inset-shadow), var(--tw-inset-ring-shadow), var(--tw-ring-offset-shadow), var(--tw-ring-shadow), var(--tw-shadow)}}.focus-visible\:outline-2:focus-visible{outline-style:var(--tw-outline-style);outline-width:2px}.focus-visible\:outline-offset-2:focus-visible{outline-offset:2px}.focus-visible\:outline-emerald-600:focus-visible{outline-color:var(--color-emerald-600)}@media (min-width:40rem){.sm\:inline{display:inline}.sm\:grid-cols-2{grid-template-columns:repeat(2,minmax(0,1fr))}.sm\:grid-cols-4{grid-template-columns:repeat(4,minmax(0,1fr))}.sm\:grid-cols-\[170px_1fr\]{grid-template-columns:170px 1fr}.sm\:grid-cols-\[180px_1fr\]{grid-template-columns:180px 1fr}.sm\:text-4xl{font-size:var(--text-4xl);line-height:var(--tw-leading,var(--text-4xl--line-height))}}@media (min-width:48rem){.md\:block{display:block}.md\:grid-cols-\[3\.5rem_minmax\(0\,1\.6fr\)_minmax\(0\,1\.2fr\)_10rem_auto_1rem\]{grid-template-columns:3.5rem minmax(0,1.6fr) minmax(0,1.2fr) 10rem auto 1rem}.md\:pl-\[5\.5rem\]{padding-left:5.5rem}}@media (min-width:64rem){.lg\:top-8{top:calc(var(--spacing) * 8)}.lg\:mx-0{margin-inline:0}.lg\:mt-10{margin-top:calc(var(--spacing) * 10)}.lg\:mb-3{margin-bottom:calc(var(--spacing) * 3)}.lg\:block{display:block}.lg\:grid{display:grid}.lg\:grid-cols-3{grid-template-columns:repeat(3,minmax(0,1fr))}.lg\:grid-cols-\[220px_minmax\(0\,1fr\)\]{grid-template-columns:220px minmax(0,1fr)}.lg\:grid-cols-\[minmax\(0\,380px\)_1fr\]{grid-template-columns:minmax(0,380px) 1fr}.lg\:flex-col{flex-direction:column}.lg\:gap-12{gap:calc(var(--spacing) * 12)}.lg\:self-start{align-self:flex-start}.lg\:border-0{border-style:var(--tw-border-style);border-width:0}.lg\:bg-transparent{background-color:#0000}.lg\:p-0{padding:0}.lg\:px-8{padding-inline:calc(var(--spacing) * 8)}}@media (min-width:80rem){.xl\:grid-cols-3{grid-template-columns:repeat(3,minmax(0,1fr))}.xl\:grid-cols-4{grid-template-columns:repeat(4,minmax(0,1fr))}.xl\:grid-cols-5{grid-template-columns:repeat(5,minmax(0,1fr))}.xl\:grid-cols-\[1\.5fr_1fr_1fr_1fr\]{grid-template-columns:1.5fr 1fr 1fr 1fr}}@media (prefers-color-scheme:dark){:where(.dark\:divide-slate-800>:not(:last-child)){border-color:var(--color-slate-800)}.dark\:border-slate-700{border-color:var(--color-slate-700)}.dark\:border-slate-800{border-color:var(--color-slate-800)}.dark\:bg-amber-400\/10{background-color:#fcbb001a}@supports (color:color-mix(in lab, red, red)){.dark\:bg-amber-400\/10{background-color:color-mix(in oklab, var(--color-amber-400) 10%, transparent)}}.dark\:bg-emerald-400\/5{background-color:#00d2940d}@supports (color:color-mix(in lab, red, red)){.dark\:bg-emerald-400\/5{background-color:color-mix(in oklab, var(--color-emerald-400) 5%, transparent)}}.dark\:bg-emerald-400\/10{background-color:#00d2941a}@supports (color:color-mix(in lab, red, red)){.dark\:bg-emerald-400\/10{background-color:color-mix(in oklab, var(--color-emerald-400) 10%, transparent)}}.dark\:bg-slate-800{background-color:var(--color-slate-800)}.dark\:bg-slate-900{background-color:var(--color-slate-900)}.dark\:bg-slate-950{background-color:var(--color-slate-950)}.dark\:bg-slate-950\/40{background-color:#02061866}@supports (color:color-mix(in lab, red, red)){.dark\:bg-slate-950\/40{background-color:color-mix(in oklab, var(--color-slate-950) 40%, transparent)}}.dark\:bg-slate-950\/50{background-color:#02061880}@supports (color:color-mix(in lab, red, red)){.dark\:bg-slate-950\/50{background-color:color-mix(in oklab, var(--color-slate-950) 50%, transparent)}}.dark\:bg-slate-950\/95{background-color:#020618f2}@supports (color:color-mix(in lab, red, red)){.dark\:bg-slate-950\/95{background-color:color-mix(in oklab, var(--color-slate-950) 95%, transparent)}}.dark\:text-amber-300{color:var(--color-amber-300)}.dark\:text-emerald-300{color:var(--color-emerald-300)}.dark\:text-slate-100{color:var(--color-slate-100)}.dark\:text-slate-300{color:var(--color-slate-300)}.dark\:text-slate-400{color:var(--color-slate-400)}.dark\:text-slate-500{color:var(--color-slate-500)}.dark\:text-slate-600{color:var(--color-slate-600)}.dark\:text-white{color:var(--color-white)}.dark\:ring-amber-400\/30{--tw-ring-color:#fcbb004d}@supports (color:color-mix(in lab, red, red)){.dark\:ring-amber-400\/30{--tw-ring-color:color-mix(in oklab, var(--color-amber-400) 30%, transparent)}}.dark\:ring-emerald-400\/30{--tw-ring-color:#00d2944d}@supports (color:color-mix(in lab, red, red)){.dark\:ring-emerald-400\/30{--tw-ring-color:color-mix(in oklab, var(--color-emerald-400) 30%, transparent)}}.dark\:ring-slate-700{--tw-ring-color:var(--color-slate-700)}.dark\:ring-slate-800{--tw-ring-color:var(--color-slate-800)}@media (hover:hover){.dark\:hover\:border-emerald-500:hover{border-color:var(--color-emerald-500)}.dark\:hover\:border-slate-700:hover{border-color:var(--color-slate-700)}.dark\:hover\:bg-slate-800:hover{background-color:var(--color-slate-800)}.dark\:hover\:bg-slate-800\/50:hover{background-color:#1d293d80}@supports (color:color-mix(in lab, red, red)){.dark\:hover\:bg-slate-800\/50:hover{background-color:color-mix(in oklab, var(--color-slate-800) 50%, transparent)}}.dark\:hover\:bg-slate-900:hover{background-color:var(--color-slate-900)}.dark\:hover\:text-white:hover{color:var(--color-white)}}}}@property --tw-space-y-reverse{syntax:"*";inherits:false;initial-value:0}@property --tw-divide-y-reverse{syntax:"*";inherits:false;initial-value:0}@property --tw-border-style{syntax:"*";inherits:false;initial-value:solid}@property --tw-leading{syntax:"*";inherits:false}@property --tw-font-weight{syntax:"*";inherits:false}@property --tw-tracking{syntax:"*";inherits:false}@property --tw-shadow{syntax:"*";inherits:false;initial-value:0 0 #0000}@property --tw-shadow-color{syntax:"*";inherits:false}@property --tw-shadow-alpha{syntax:"<percentage>";inherits:false;initial-value:100%}@property --tw-inset-shadow{syntax:"*";inherits:false;initial-value:0 0 #0000}@property --tw-inset-shadow-color{syntax:"*";inherits:false}@property --tw-inset-shadow-alpha{syntax:"<percentage>";inherits:false;initial-value:100%}@property --tw-ring-color{syntax:"*";inherits:false}@property --tw-ring-shadow{syntax:"*";inherits:false;initial-value:0 0 #0000}@property --tw-inset-ring-color{syntax:"*";inherits:false}@property --tw-inset-ring-shadow{syntax:"*";inherits:false;initial-value:0 0 #0000}@property --tw-ring-inset{syntax:"*";inherits:false}@property --tw-ring-offset-width{syntax:"<length>";inherits:false;initial-value:0}@property --tw-ring-offset-color{syntax:"*";inherits:false;initial-value:#fff}@property --tw-ring-offset-shadow{syntax:"*";inherits:false;initial-value:0 0 #0000}@property --tw-backdrop-blur{syntax:"*";inherits:false}@property --tw-backdrop-brightness{syntax:"*";inherits:false}@property --tw-backdrop-contrast{syntax:"*";inherits:false}@property --tw-backdrop-grayscale{syntax:"*";inherits:false}@property --tw-backdrop-hue-rotate{syntax:"*";inherits:false}@property --tw-backdrop-invert{syntax:"*";inherits:false}@property --tw-backdrop-opacity{syntax:"*";inherits:false}@property --tw-backdrop-saturate{syntax:"*";inherits:false}@property --tw-backdrop-sepia{syntax:"*";inherits:false}@property --tw-translate-x{syntax:"*";inherits:false;initial-value:0}@property --tw-translate-y{syntax:"*";inherits:false;initial-value:0}@property --tw-translate-z{syntax:"*";inherits:false;initial-value:0}@property --tw-outline-style{syntax:"*";inherits:false;initial-value:solid}</style>
+</head>
+<body class="bg-slate-50 text-slate-700 antialiased dark:bg-slate-950 dark:text-slate-300">
+
+<header class="border-b border-slate-200 bg-white dark:border-slate-800 dark:bg-slate-900">
+  <div class="mx-auto max-w-7xl px-6 py-8 lg:px-8">
+    <div class="flex flex-wrap items-center gap-3">
+      <div class="flex h-10 w-10 items-center justify-center rounded-lg bg-emerald-700 font-mono text-sm font-bold text-white">AF</div>
+      <div class="text-sm font-semibold tracking-wide text-slate-500 uppercase dark:text-slate-400" data-i="brand"></div>
+      <div class="ml-auto flex flex-wrap items-center gap-2">
+        <span class="inline-flex items-center gap-1.5 rounded-full bg-amber-50 px-3 py-1 text-xs font-semibold text-amber-800 ring-1 ring-amber-600/20 ring-inset dark:bg-amber-400/10 dark:text-amber-300 dark:ring-amber-400/30"><span class="h-1.5 w-1.5 rounded-full bg-amber-500"></span><span data-i="badge"></span></span>
+        <span class="inline-flex items-center rounded-full bg-slate-100 px-3 py-1 text-xs font-semibold text-slate-600 ring-1 ring-slate-500/10 ring-inset dark:bg-slate-800 dark:text-slate-300 dark:ring-slate-700" data-i="pos"></span>
+        <div class="ml-1 inline-flex gap-1 rounded-lg bg-slate-100 p-1 ring-1 ring-slate-200 ring-inset dark:bg-slate-800 dark:ring-slate-700" role="group" aria-label="Idioma / Language" id="langSwitch">
+          <button type="button" data-lang="pt" title="Português (Brasil)" class="langbtn">
+            <svg viewBox="0 0 28 20" class="h-3.5 w-5 rounded-[2px] ring-1 ring-black/10" aria-hidden="true"><rect width="28" height="20" fill="#009b3a"/><path d="M14 2.4 25.2 10 14 17.6 2.8 10z" fill="#fedf00"/><circle cx="14" cy="10" r="4.4" fill="#002776"/><path d="M9.8 9.1c3-.7 6.2-.1 8.5 1.9" fill="none" stroke="#fff" stroke-width=".9"/></svg>
+            <span>PT</span>
+          </button>
+          <button type="button" data-lang="en" title="English (UK)" class="langbtn">
+            <svg viewBox="0 0 60 40" class="h-3.5 w-5 rounded-[2px] ring-1 ring-black/10" aria-hidden="true"><rect width="60" height="40" fill="#012169"/><path d="M0 0 60 40M60 0 0 40" stroke="#fff" stroke-width="8"/><path d="M0 0 60 40M60 0 0 40" stroke="#c8102e" stroke-width="3"/><path d="M30 0v40M0 20h60" stroke="#fff" stroke-width="13"/><path d="M30 0v40M0 20h60" stroke="#c8102e" stroke-width="7"/></svg>
+            <span>EN</span>
+          </button>
+        </div>
+      </div>
+    </div>
+    <h1 class="mt-6 text-3xl font-semibold tracking-tight text-slate-900 sm:text-4xl dark:text-white" data-i="h1"></h1>
+    <p class="mt-3 max-w-3xl text-base leading-7 text-slate-600 dark:text-slate-400" data-i="lead"></p>
+    <dl id="stats" class="mt-8 grid grid-cols-2 gap-4 sm:grid-cols-4"></dl>
+  </div>
+</header>
+
+<div class="mx-auto max-w-7xl px-6 lg:grid lg:grid-cols-[220px_minmax(0,1fr)] lg:gap-12 lg:px-8">
+  <aside class="sticky top-0 z-10 -mx-6 border-b border-slate-200 bg-slate-50/95 px-6 py-3 backdrop-blur lg:top-8 lg:mx-0 lg:mt-10 lg:self-start lg:border-0 lg:bg-transparent lg:p-0 dark:border-slate-800 dark:bg-slate-950/95">
+    <div class="hidden text-xs font-semibold tracking-wider text-slate-400 uppercase lg:mb-3 lg:block" data-i="navt"></div>
+    <nav id="nav" class="flex gap-1 overflow-x-auto lg:flex-col"></nav>
+  </aside>
+
+  <main class="space-y-14 py-10 pb-24">
+
+    <section id="niveis">
+      <div class="eyebrow" data-i="e1"></div><h2 class="h2" data-i="t1"></h2><p class="sub" data-i="d1"></p>
+      <div class="panel">
+        <div class="flex flex-wrap gap-2" id="typeChips" role="group"></div>
+        <div class="mt-6 grid gap-4 sm:grid-cols-2 xl:grid-cols-4" id="levelCards"></div>
+        <dl class="mt-6 grid gap-x-6 gap-y-3 border-t border-slate-200 pt-5 text-sm sm:grid-cols-[180px_1fr] dark:border-slate-800" id="typeMeta"></dl>
+        <div id="typeNote"></div>
+        <div class="callout-info rich" data-i="common"></div>
+      </div>
+    </section>
+
+    <section id="nomes">
+      <div class="eyebrow" data-i="e2"></div><h2 class="h2" data-i="t2"></h2><p class="sub" data-i="d2"></p>
+      <div class="panel">
+        <div class="grid gap-4 sm:grid-cols-2 xl:grid-cols-5">
+          <div><label class="lbl" for="fDs" data-i="l_ds"></label><select class="inp" id="fDs"></select></div>
+          <div><label class="lbl" for="fPlot" data-i="l_plot"></label><select class="inp" id="fPlot"></select></div>
+          <div><label class="lbl" for="fUnit" data-i="l_unit"></label><select class="inp" id="fUnit"></select></div>
+          <div><label class="lbl" for="fLvl" data-i="l_lvl"></label><select class="inp" id="fLvl"></select></div>
+          <div><label class="lbl" for="fPer" data-i="l_per"></label><input class="inp font-mono" type="text" id="fPer" value="202701" maxlength="17"></div>
+        </div>
+        <div class="mt-6 overflow-hidden rounded-xl bg-slate-900 ring-1 ring-slate-800">
+          <div class="flex items-center gap-2 border-b border-slate-800 px-4 py-2 text-xs font-medium text-slate-400"><span class="h-2 w-2 rounded-full bg-emerald-400"></span><span data-i="term"></span></div>
+          <div class="overflow-x-auto px-5 py-5 font-mono text-lg font-semibold whitespace-nowrap" id="fOut" aria-live="polite"></div>
+          <div class="overflow-x-auto border-t border-slate-800 px-5 py-3 font-mono text-sm whitespace-nowrap text-slate-400" id="fPath"></div>
+        </div>
+        <div class="mt-4 flex flex-wrap gap-2" id="fLegend"></div>
+        <div class="callout-info rich" id="fHint"></div>
+        <div class="callout-warn rich" data-i="exc"></div>
+      </div>
+    </section>
+
+    <section id="pacote">
+      <div class="eyebrow" data-i="e3"></div><h2 class="h2" data-i="t3"></h2><p class="sub" data-i="d3"></p>
+      <div class="panel">
+        <div class="grid gap-6 lg:grid-cols-[minmax(0,380px)_1fr]">
+          <div class="rounded-xl border border-slate-200 bg-slate-50 p-2 font-mono text-sm dark:border-slate-800 dark:bg-slate-950" id="tree"></div>
+          <div class="rounded-xl border border-slate-200 p-6 dark:border-slate-800" id="treeDetail"></div>
+        </div>
+        <h3 class="h3 mt-8" data-i="part_h"></h3>
+        <div class="tblwrap"><table class="tbl rich" data-i="part_tbl"></table></div>
+        <div class="callout-warn rich" data-i="part_warn"></div>
+      </div>
+    </section>
+
+    <section id="colecoes">
+      <div class="eyebrow" data-i="e4"></div><h2 class="h2" data-i="t4"></h2><p class="sub" data-i="d4"></p>
+      <div class="panel">
+        <div class="grid gap-3 sm:grid-cols-2 xl:grid-cols-3" id="collCards"></div>
+        <h3 class="h3 mt-8" data-i="rec_h"></h3>
+        <div class="tblwrap"><table class="tbl rich" data-i="rec_tbl"></table></div>
+        <div class="callout-info rich" data-i="rec_info"></div>
+        <div class="callout-warn rich" data-i="rec_warn"></div>
+      </div>
+    </section>
+
+    <section id="metadados">
+      <div class="eyebrow" data-i="e5"></div><h2 class="h2" data-i="t5"></h2><p class="sub" data-i="d5"></p>
+      <div class="panel">
+        <div class="grid gap-3 sm:grid-cols-2 xl:grid-cols-4" id="metaCards"></div>
+        <div class="rich mt-5 rounded-xl border border-slate-200 p-6 text-sm leading-6 dark:border-slate-800" id="metaDetail"></div>
+      </div>
+    </section>
+
+    <section id="datasets">
+      <div class="eyebrow" data-i="e6"></div><h2 class="h2" data-i="t6"></h2><p class="sub" data-i="d6"></p>
+      <div class="panel p-0">
+        <div class="grid gap-4 border-b border-slate-200 p-5 sm:grid-cols-2 xl:grid-cols-[1.5fr_1fr_1fr_1fr] dark:border-slate-800">
+          <div><label class="lbl" for="q" data-i="l_q"></label><input class="inp" type="search" id="q"></div>
+          <div><label class="lbl" for="fc" data-i="l_fc"></label><select class="inp" id="fc"></select></div>
+          <div><label class="lbl" for="ft" data-i="l_ft"></label><select class="inp" id="ft"></select></div>
+          <div><label class="lbl" for="fs" data-i="l_fs"></label><select class="inp" id="fs"></select></div>
+        </div>
+        <div class="flex items-center justify-between bg-slate-50 px-5 py-2.5 text-xs font-medium text-slate-500 dark:bg-slate-950/50 dark:text-slate-400">
+          <span id="count" aria-live="polite"></span>
+          <span class="hidden sm:inline" data-i="list_leg"></span>
+        </div>
+        <div id="list" class="divide-y divide-slate-200 border-t border-slate-200 dark:divide-slate-800 dark:border-slate-800"></div>
+      </div>
+    </section>
+
+    <section id="decisoes">
+      <div class="eyebrow" data-i="e7"></div><h2 class="h2" data-i="t7"></h2><p class="sub" data-i="d7"></p>
+      <div class="grid gap-5 lg:grid-cols-3">
+        <div class="panel mt-0"><h3 class="h3" data-i="o1h"></h3><ul class="lst rich" data-i="o1"></ul></div>
+        <div class="panel mt-0"><h3 class="h3" data-i="o2h"></h3><ul class="lst rich" data-i="o2"></ul></div>
+        <div class="panel mt-0"><h3 class="h3" data-i="o3h"></h3><ul class="lst rich" data-i="o3"></ul></div>
+      </div>
+      <p class="rich mt-8 text-xs leading-5 text-slate-500 dark:text-slate-500" data-i="foot"></p>
+    </section>
+  </main>
+</div>
+<script>
+"use strict";
+const $=s=>document.querySelector(s);
+const el=(t,a={},h="")=>{const e=document.createElement(t);for(const k in a)e.setAttribute(k,a[k]);e.innerHTML=h;return e};
+const esc=s=>String(s).replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
+const LV=["00","a1","b1","c1"];
+const B_EX='<span class="ml-2 inline-flex items-center rounded-md bg-emerald-50 px-2 py-0.5 align-middle text-xs font-medium text-emerald-700 ring-1 ring-emerald-600/20 ring-inset dark:bg-emerald-400/10 dark:text-emerald-300 dark:ring-emerald-400/30">';
+const B_PR='<span class="ml-2 inline-flex items-center rounded-md bg-amber-50 px-2 py-0.5 align-middle text-xs font-medium text-amber-800 ring-1 ring-amber-600/20 ring-inset dark:bg-amber-400/10 dark:text-amber-300 dark:ring-amber-400/30">';
+const FOCUS=" focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-emerald-600";
+
+
+/* ================= conteúdo em português ================= */
+function dataPT(){
+const TYPES={
+ S:{n:"Sensor contínuo",ref:"b1",
+  l:{"00":"Arquivo do datalogger como baixado, com cabeçalho instrumental. Nunca concatenado nem editado.",
+     a1:"Leitura do arquivo; <code>timestamp_utc</code>; nomes e unidades padronizados; calibração documentada; duplicatas de descarga removidas; grade temporal regular com lacunas explícitas.",
+     b1:"Colunas <code>_qc</code>: limites físicos, taxa de variação, sensor travado, coerência entre sensores, períodos de manutenção.",
+     c1:"Médias de 30 min, horárias e diárias; preenchimento de lacunas; fluxos turbulentos; densidade de fluxo de seiva e transpiração."},
+  fmt:"00: formato do datalogger (a confirmar). a1 em diante: CSV em forma larga, um arquivo por mês; netCDF para 5 e 10 Hz, um arquivo por dia.",
+  md:"Modelo e número de série do sensor, altura ou profundidade, datalogger e programa, intervalo de gravação, fuso do relógio, histórico de calibração.",
+  note:"Se um arquivo de datalogger reunir vários instrumentos, o 00 da micrometeorologia fica em um pacote único por torre (<code>met-logger</code>) e os conjuntos por instrumento existem do a1 em diante."},
+ C:{n:"Campanha manual",ref:"b1",
+  l:{"00":"Planilha ou ficha de campo como entregue, uma por campanha ou data.",
+     a1:"Tabela longa: uma linha por indivíduo ou ponto e data (<code>date</code>, <code>plot</code>, <code>individual_id</code>, <code>variable</code>, <code>value</code>, <code>unit</code>). Unidades convertidas ao padrão.",
+     b1:"Etiquetas conferidas contra a tabela de indivíduos; nome científico conferido; valores fora de faixa; coerência entre campanhas; duplicatas. Resultado na coluna <code>qc</code>.",
+     c1:"Só quando há cálculo: área basal, biomassa e carbono, incremento, mortalidade e recrutamento, médias por parcela."},
+  fmt:"00: planilha original. a1 em diante: CSV em forma longa; o b1 é um arquivo único com todas as campanhas, reemitido a cada campanha nova.",
+  md:"Protocolo e versão, critério de inclusão, equipe de campo, ponto de medição, equação alométrica e fonte da densidade da madeira.",
+  note:"Em conjuntos em que o valor validado já é o produto final (traços, potencial hídrico, epífitas), o c1 só entra se o grupo pedir médias por espécie ou parcela."},
+ CI:{n:"Campanha com instrumento",ref:"b1",
+  l:{"00":"Arquivo do instrumento (LI-6800, LI-600, analisador de solo) e notas de campo, separados.",
+     a1:"Duas tabelas por campanha: leituras do instrumento, com variáveis renomeadas e configuração preservada; e notas de campo em forma tabular.",
+     b1:"União das leituras com as notas, com contagem de entrada e saída e lista do que não pareou. Critérios de aceitação: estabilidade, vazamento, faixas, leitura repetida.",
+     c1:"Parâmetros calculados: Vcmax e Jmax a 25 °C, eficiência no uso da água, ETR; respiração total, heterotrófica e autotrófica."},
+  fmt:"00: TXT do LI-6800; XLSX, TXT, JSON e .81x na respiração do solo. a1 em diante: CSV.",
+  md:"Modelo, número de série e firmware; última calibração; condições da câmara; método de cálculo e referência.",note:""},
+ L:{n:"Laboratório",ref:"b1",
+  l:{"00":"Planilha do laboratório ou saída do equipamento, como entregue.",
+     a1:"Tabela longa por amostra e analito, com <code>sample_id</code>, data da coleta, data da análise, método e unidade.",
+     b1:"Brancos, réplicas e limite de detecção; soma das frações coerente com o total; valores fora de faixa.",
+     c1:"Taxas e estoques: produção por área e dia, estoque, produtividade e turnover de raízes, eficiência de reabsorção, parâmetros de curvas (P50, TLP)."},
+  fmt:"00: planilha original. a1 em diante: CSV em forma longa.",
+  md:"Laboratório, método analítico e referência, equipamento, limite de detecção, preparo da amostra, local de guarda da amostra física.",
+  note:"Toda linha carrega o identificador da amostra (<code>s-&lt;AAAAMMDD&gt;-&lt;parcela&gt;-&lt;unidade&gt;-&lt;seq&gt;</code>), que liga o resultado à coleta de campo."},
+ I:{n:"Imagens",ref:"c1",
+  l:{"00":"Imagem original, renomeada pela convenção, sem recorte, rotação ou recompressão. O manifesto deste nível é ampliado e serve de índice das imagens.",
+     a1:null,b1:null,
+     c1:"Tabela de valores extraídos (LAI, raízes por janela, área foliar). Cada linha aponta a imagem de origem e traz <code>image_qc</code>."},
+  fmt:"00: JPG ou PNG originais. c1: CSV; imagens anotadas ficam em <code>annotations/</code>.",
+  md:"Câmera e lente, configuração de captura, escala (pixels por cm), software de análise e versão, operador.",
+  note:"A imagem não é reprocessada, então não há a1 nem b1. A decidir: se as imagens originais são publicadas junto com o c1, já que o 00 é restrito por padrão."},
+ N:{n:"LiDAR",ref:"b1",
+  l:{"00":"Projeto do scanner e varreduras brutas; trajetória e GNSS do voo.",
+     a1:"Nuvem registrada e georreferenciada por parcela e campanha, em sistema de coordenadas único e declarado.",
+     b1:"Nuvem filtrada, classificada (solo e vegetação), recortada à parcela; relatório de erro de registro.",
+     c1:"MDT, MDS e CHM; perfis de densidade de área vegetal; árvores segmentadas e modelos estruturais; tabela por árvore."},
+  fmt:"00: formato do fabricante (a confirmar). a1 e b1: LAZ. c1: GeoTIFF, CSV, LAS/LAZ por árvore.",
+  md:"Instrumento, padrão de varredura, posições por parcela, método de registro, sistema de coordenadas, densidade de pontos, software e versão de cada etapa.",
+  note:"O registro e a classificação são feitos em software proprietário: a proveniência guarda operador, versão e parâmetros. O 00 pode ficar no armazenamento institucional, referenciado pelo repositório."},
+ G:{n:"Sistema FACE",ref:"b1",
+  l:{"00":"Logs do sistema de controle como gravados (formato e frequência a confirmar).",
+     a1:"Série temporal por parcela: concentração medida, alvo, ambiente, vazão de CO2, vento, estado do sistema.",
+     b1:"Marcação de períodos de teste, falha e manutenção; coerência entre sensores.",
+     c1:"Médias de 1 e 5 min; fração do tempo dentro de faixas em torno do alvo; consumo de CO2; perfis do Multiport."},
+  fmt:"00: a confirmar. a1 em diante: CSV em forma larga.",
+  md:"Versão do sistema de controle, analisadores e calibração, posição dos pontos de amostragem, parâmetros do algoritmo.",
+  note:"É o registro do tratamento experimental: quando a fumigação começar, todos os outros conjuntos dependem dele. Hoje não tem pacote nem entrada no portfólio."},
+ R:{n:"Referência do sítio",ref:"tab",
+  l:{"00":"Só quando a tabela nasce de uma planilha ou anotação de campo: essa origem é preservada.",a1:null,b1:null,c1:null},
+  fmt:"Tabelas CSV versionadas, sem níveis derivados.",
+  md:"Responsável pela manutenção, data da última atualização, origem de cada registro.",
+  note:"Parcelas, indivíduos marcados, espécies, unidades amostrais, amostras, sensores e eventos. Sem essas tabelas, a validação dos censos e a ligação entre conjuntos não funcionam."}
+};
+const COL={met:"Micrometeorology",for:"Forest structure and dynamics",car:"Carbon and biomass",wat:"Water relations",phy:"Leaf physiology",can:"Canopy and functional traits",face:"FACE system",ref:"Site reference",open:"Socio-environmental / Modelling"};
+const D=[
+["M1–M2","Radiação (quatro componentes, total e difusa)","met-radiation",0,"S","met","00 a1 b1 c1","SWin, SWout, LWin, LWout, Rn; SW total e difusa (W/m²)","CNR4 (Kipp & Zonen); SPN1 (Delta-T)","Parcelas 1 e 2, topo da torre","60 s; desde 16/09/2024 (P1) e 28/05/2025 (P2)","Portfólio: Meteorological data. Frente micromet, hoje sem pasta 00."],
+["M3","Perfil de PAR incidente e refletido","met-par-profile",0,"S","met","00 a1 b1 c1","PARin, PARout (µmol/m²s)","Skye","Parcelas 1 e 2; 4 alturas","60 s",""],
+["M4","Perfil de temperatura e umidade do ar","met-air-profile",0,"S","met","00 a1 b1 c1","Ta (°C), RH (%)","HygroVUE (Campbell)","Parcelas 1 e 2; 4 alturas","60 s",""],
+["M5","Temperatura do dossel (infravermelho)","met-canopy-temperature",0,"S","met","00 a1 b1 c1","Tc (°C), 4 direções","SI-111-SS (Apogee)","Parcelas 1 e 2; ~36 m","60 s",""],
+["M6","Pressão atmosférica","met-pressure",0,"S","met","00 a1 b1 c1","Patm (hPa)","PTB-110 (Vaisala)","Parcelas 1 e 2","60 s",""],
+["M7","Precipitação","met-precipitation",0,"S","met","00 a1 b1 c1","Chuva (mm)","TB4 (Hyquest)","Parcelas 1 e 2; topo","60 s",""],
+["M8","Perfil de vento 2D","met-wind-profile",0,"S","met","00 a1 b1 c1","Velocidade e direção do vento","WindSonic (Gill)","P1 (2 alturas), P2 (4 alturas)","60 s",""],
+["M9","Perfil de solo","met-soil-profile",0,"S","met","00 a1 b1 c1","Umidade volumétrica, temperatura, condutividade elétrica","SoilVue 10 (Campbell)","As seis parcelas; 9 profundidades (0,05 a 1 m)","60 s; desde ago–set/2025 (P6 a confirmar)","Nas parcelas 3, 4, 6 e 7 a descarga parece ser manual (a confirmar)."],
+["M10","Perfil atmosférico de CO2/H2O","met-co2-profile",0,"S","met","00 a1 b1 c1","CO2 (ppm), H2O (ppt)","AP200 (Campbell)","Parcelas 1 e 2; 6 entradas (0,5 a 38 m)","5 Hz; desde 05/02/2025 (P1)","Alta frequência: netCDF, um arquivo por dia."],
+["M11","Turbulência (sônico 3D)","met-turbulence",0,"S","met","00 a1 b1 c1","u, v, w, H, Tau, u*","WindMaster (Gill)","Só parcela 1; 2 alturas","10 Hz bruto; desde 19/12/2024","As médias de 30 min hoje apresentadas são, por esta regra, c1."],
+["F1","Censo de árvores","tree-census",0,"C","for","00 a1 b1 c1","DAP, altura, espécie, área basal, biomassa, mortalidade, recrutamento","Censo de indivíduos > 20 mm; pacote BIOMASS","6 parcelas, raio de 15 m","Anual; desde 2016 ou 2017 (relatórios divergem)","Portfólio: Forest inventory data."],
+["F2","Bandas dendrométricas","dendrometer-bands",0,"C","for","00 a1 b1 c1","Incremento de diâmetro","Bandas dendrométricas","a confirmar","a confirmar","Só uma figura no Data Report de mar/2026."],
+["F3","Censo de lianas","liana-census",0,"C","for","00 a1 b1 c1","Diâmetro (≥ 1 cm), espécie, biomassa, incremento, mortalidade","Marcação, medição e vouchers","6 parcelas; ~330 indivíduos","Anual; abr/2025 e abr/2026","Portfólio: Liana data (a confirmar)."],
+["F4","Inventário de epífitas","epiphyte-inventory",0,"C","for","00 a1 b1","Família, gênero, espécie, abundância, altura de ocorrência","a confirmar","Parcelas 2, 3, 4 e 7","Datas a confirmar","Sem entrada no portfólio."],
+["F5","Plântulas","seedling-census",0,"C","for","","Nenhum dado apresentado","—","—","\"Aguardando processamento\"","Níveis a definir quando houver dado."],
+["F6","LiDAR terrestre, monitoramento","lidar-tls",0,"N","for","00 a1 b1 c1","Altura do dossel, PAVD, PAI","RIEGL VZ400i","6 anéis","Mensal, trimestral e anual; desde set/2025","Sem entrada no portfólio. Tipo de campanha entra no contexto."],
+["F7","LiDAR terrestre, árvores individuais","lidar-tls-trees",0,"N","for","00 a1 b1 c1","Modelos estruturais por árvore, DAP, altura, copa","RIEGL VZ-400i; RiSCAN Pro, LiS Tree Analyzer","Exemplos das parcelas 1 e 2","Levantamentos de 2023 e 2024","Sem entrada no portfólio."],
+["F8","LiDAR por drone","lidar-uav",0,"N","for","00 a1 b1 c1","Nuvem de pontos, MDT, MDS, CHM","Zenmuse L2 em DJI Matrice 350 RTK; DJI Terra","Todo o sítio","Set/2025","Sem entrada no portfólio."],
+["C1","Solo, clusters","soil-clusters",0,"L","car","00 a1 b1 c1","Amônio, nitrato, atividade enzimática","5 clusters por parcela; 0–5, 5–10, 10–30 cm","6 parcelas","Semestral; desde mai/2024","Sem entrada no portfólio."],
+["C2","Solo, trincheiras","soil-pits",0,"L","car","00 a1 b1 c1","C e N, densidade aparente, amônio, nitrato","5 trincheiras por parcela; até 2 m","6 parcelas","Campanha única, out/2022 a jul/2023","Sem entrada no portfólio."],
+["C3","Respiração do solo","soil-respiration",1,"CI","car","00 a1 b1 c1","Fluxo de CO2 total, heterotrófico e autotrófico","Colares de PVC em pares","5 pares por parcela, 6 parcelas","A cada 28 dias","Pacote 00: 854 arquivos, ago/2023 a mar/2026. Há dados desde 2015 não curados."],
+["C4","Litterfall","litterfall",1,"L","car","00 a1 b1 c1","Produção de folhas, madeira, flores, frutos, galhos","Coletores; triagem e pesagem","P1 e P2 até mar/2023; 6 parcelas desde set/2023","Quinzenal; desde ago/2015","Pacote 00: 731 arquivos, ago/2015 a mar/2026. Origem do 00 (planilha cumulativa desdobrada?) a reconciliar."],
+["C5","Estoque de serapilheira","litter-stock",1,"L","car","00 a1 b1 c1","Estoque e frações","Quadro de 20 × 20 cm; estufa a 65 °C","5 pontos por parcela","Campanhas em 2025 e 2026","Pacote 00: 1 planilha (28/10/2025), não renomeada."],
+["C6","Área foliar da serapilheira","litterfall-leaf-area",0,"I","car","00 c1","Área foliar, massa foliar por área","Scanner e ImageJ","2 coletores por parcela","Mensal; desde 2015/2016","Portfólio: Leaf area litterfall. A massa por área combina este conjunto com o litterfall."],
+["C7","Herbivoria 2017–2022","litterfall-herbivory",0,"I","car","00 c1","Área remanescente e consumida","Scans de folhas; ImageJ","Parcelas 1 e 2","Mensal; jan/2017 a mar/2023","Conjunto histórico encerrado."],
+["C8","Raízes finas, cores","fine-root-cores",0,"L","car","00 a1 b1 c1","Estoque, produtividade, turnover","Cores de solo e de crescimento","5 pontos por parcela","Trimestral, depois quadrimestral; desde fev/2024","Portfólio: Belowground data (a confirmar)."],
+["—","Imagens de morfologia de raízes","root-morphology",1,"I","car","00 c1","Imagens de raízes por campanha e categoria","a confirmar","a confirmar","fev/2024 a nov/2025","Pacote 00: 595 imagens. Correspondência com C8 a confirmar."],
+["C9","Raízes, trincheiras","root-pits",0,"L","car","00 a1 b1 c1","Biomassa, SRL, SRA, RTD, fosfatase","Monólitos até 1 m; trado de 1 a 2 m","5 trincheiras por parcela","Campanha única",""],
+["C10","Minirhizotron histórico","fine-root-images-2016",0,"I","car","00 c1","Estoque, produtividade, mortalidade de raízes finas","Tubos de minirhizotron","Parcelas 1 e 2; 0–90 cm","nov/2016 a nov/2019","Conjunto histórico encerrado."],
+["C11","Minirhizotron, tubos novos","fine-root-images",1,"I","car","00 c1","idem","Tubos de minirhizotron","5 tubos por parcela","Instalados em 2025","Pacote 00: 1.158 imagens, nov/2025 a mar/2026 (correspondência a confirmar). Pasta 00 ausente na cópia local de set/2026."],
+["A1","Fluxo de seiva","sap-flow",1,"S","wat","00 a1 b1 c1","Velocidade de seiva em duas profundidades","SFM1-X (ICT International)","6 parcelas; ~57 árvores","30 min; descarga manual","Pacote 00: 525 arquivos, abr/2025 a mar/2026. O 00 atual é extrato mensal com seleção de registros; o arquivo cumulativo vai para origin/."],
+["A2","Traços hidráulicos, árvores","hydraulic-traits-trees",0,"L","wat","00 a1 b1 c1","TLP, P12/P50/P88, gmin, anatomia do xilema","Curvas PV e de vulnerabilidade","Parcelas controle e eCO2","mai/2024, mai/2025, mar/2026","Portfólio: Hydraulic data."],
+["A3","Árvores fora das parcelas","site-individuals",0,"R","ref","00","Marcação, posição GPS, diâmetro","Levantamento de campo","128 árvores de 17 espécies","nov/2026","Entra na tabela de indivíduos; a planilha de campo é preservada em 00."],
+["A4","Traços hidráulicos, lianas","hydraulic-traits-lianas",0,"L","wat","00 a1 b1 c1","P12/P50/P88, curva PV, gmin","Câmara de pressão PMS 600D","6 parcelas","2025; abr/2026",""],
+["A5, A7","Ciclos diários (árvores e lianas)","diurnal-water-relations",0,"C","wat","00 a1 b1","gs, potencial hídrico foliar, temperatura foliar","LI-600, câmara de Scholander, termômetro IR","Árvores com sensor de seiva; 49 lianas","2025","Somem dos relatórios após jul/2026. Divisão árvores/lianas a decidir."],
+["A6, A8","Potencial hídrico (árvores e lianas)","water-potential",0,"C","wat","00 a1 b1","Ψ antes do amanhecer e ao meio-dia","Câmara de Scholander","6 parcelas","Sazonal",""],
+["G1","Fluorescência do dossel","chlorophyll-fluorescence",0,"CI","phy","00 a1 b1 c1","ΦPSII, ETR","LI-600","Dossel","2025 e mar/2026","Sem entrada no portfólio."],
+["G2, G3","Trocas gasosas, árvores","photosynthesis",1,"CI","phy","00 a1 b1 c1","A, gs, E, Vcmax, Jmax","LI-6800; método one-point","66 árvores de dossel, 87 de sub-bosque","Chuvosa e seca de 2025 e 2026","Pacote 00: 361 arquivos, abr/2025 a mar/2026, por estrato."],
+["G5","Trocas gasosas, lianas","photosynthesis",0,"CI","phy","00 a1 b1 c1","A, gs, Vcmax, Jmax","LI-6800","52 lianas de dossel","out e nov/2025","A decidir: contexto liana em photosynthesis ou conjunto próprio."],
+["G4","PAR no sub-bosque","understory-par",0,"S","phy","00 a1 b1 c1","PAR","Sensores HOBO","16 árvores de sub-bosque","a confirmar","Sem responsável nomeado."],
+["D1","Índice de área foliar","leaf-area-index",1,"I","can","00 c1","LAI, transmissão de luz difusa","Fotografias hemisféricas","12 coletores","A cada 28 dias; desde set/2024","Pacote 00: 408 imagens, set/2024 a fev/2026."],
+["D3","Demografia foliar","leaf-demography",1,"C","can","00 a1 b1 c1","Nascimento e queda de folhas; longevidade","Observação das torres","P1 e P2; 23 indivíduos","Mensal; 2016 a set/2024; encerrado","Pacote 00: 48 arquivos, jul/2020 a set/2024. Dados de 2016 a jun/2020 não curados."],
+["D4","Reabsorção de nutrientes","nutrient-resorption",0,"L","can","00 a1 b1 c1","Eficiência de reabsorção de N, P, Ca, Mg, K","Folhas marcadas; análise química","P1, P2, P3","2019 e 2024; encerrado",""],
+["D5","Traços funcionais, árvores","functional-traits-trees",0,"L","can","00 a1 b1","SLA, espessura, clorofila, C:N, P, estômatos","a confirmar","6 parcelas","Linha de base","Portfólio: Functional traits data."],
+["D6","Traços, lianas","functional-traits-lianas",0,"L","can","00 a1 b1","LMA, LDMC, SPAD, densidade da madeira","a confirmar","~150 lianas","2025",""],
+["X2","Phenocam","phenocam",0,"I","can","00 c1","Não descrito","—","—","—","Só aparece na lista de 15 datasets de mar/2026."],
+["S1","Enriquecimento de CO2","face-co2-control",0,"G","face","00 a1 b1 c1","Concentração, alvo, ambiente, vazão de CO2, vento","Sistema NG-FCP","Parcela 1 (testes)","Testes em jul e out/2026","Sem pacote nem entrada no portfólio."],
+["S2","Multiport","face-multiport",0,"G","face","00 a1 b1 c1","Perfil vertical de CO2, 8 pontos","Sistema Multiport","Parcelas 3, 4, 6 e 7","Nenhum dado apresentado",""],
+["S3","Anemômetros do FACE","face-wind",0,"S","face","00 a1 b1 c1","Vento","a confirmar","Parcelas 3 e 6","a confirmar",""],
+["D2","Intervenções no dossel","site-events",0,"R","ref","00","Datas e descrição de aberturas e quedas","Anotação","6 parcelas","2024 a 2025","Vira parte do registro de eventos do sítio."],
+["X1","Socioambiental","—",0,"X","open","","Nenhum dado descrito","—","—","—","Se houver entrevistas, o bruto não é publicável: exige anonimização e aprovação ética."],
+["X3","Modelagem","—",0,"X","open","","Nenhum conjunto descrito","—","—","—","Saídas de modelo não são observações; o esquema de níveis não se aplica."]
+].map(a=>({code:a[0],name:a[1],id:a[2],ex:!!a[3],t:a[4],col:a[5],lv:a[6]?a[6].split(" "):[],vars:a[7],inst:a[8],where:a[9],freq:a[10],note:a[11]}));
+const TREE=[
+ ["data/<dataset-id>/","Raiz do pacote. O <code>dataset-id</code> é único, em minúsculas e com hífen, e é usado igual na pasta, nos nomes de arquivo, nos metadados e no repositório.","ex"],
+ ["├── README.md","Em inglês, no modelo já usado: cabeçalho, resumo, escopo, cobertura temporal, organização, regras de nomes, estatísticas, JSON de metadados, contatos e exemplos de leitura. Ganha duas seções: níveis disponíveis neste conjunto e limitações conhecidas.","ex"],
+ ["├── CHANGELOG.md","O que mudou a cada versão do pacote, inclusive arquivos brutos reenviados e marcados como superados.","pr"],
+ ["├── process_level00.py","Script que monta o nível 00, com as regras de inclusão e exclusão. Já existe em cada um dos nove pacotes e permanece na raiz.","ex"],
+ ["├── process_levela1.py / b1 / c1","Um script por nível derivado. Todo nível é reproduzível a partir do 00; quando uma etapa é manual ou em software proprietário, a proveniência registra operador, versão e parâmetros.","pr"],
+ ["├── metadata/","Metadados do conjunto, das variáveis e do processamento (Seção 5).","pr"],
+ ["│   ├── datacite.<nível>.json","Um arquivo por registro no repositório, já que cada nível publicado é um registro com título, autores e acesso próprios. Hoje o JSON compatível com DataCite está dentro do README.","pr"],
+ ["│   ├── data-dictionary.csv","Uma linha por variável e nível: nome, unidade, faixa válida, método, regra de qualidade e o nome da coluna no arquivo de origem.","pr"],
+ ["│   └── provenance.json","Uma entrada por execução: nível gerado, data, quem executou, versão do script, hash do manifesto de entrada, contagens de entrada e saída.","pr"],
+ ["├── docs/","Protocolo de campo, fichas, manuais, calibração e material suplementar que não é dado primário.","pr"],
+ ["├── origin/","Só quando o 00 é uma reorganização ou seleção do que foi recebido (caso do fluxo de seiva, cujo 00 são extratos mensais de um arquivo cumulativo). Guarda o arquivo como recebido, sem renomear.","pr"],
+ ["├── 00/","Bruto organizado. Obrigatório e nunca alterado. Traz um <code>MANIFEST.csv</code> com caminho, tamanho, hash, parcela, datas e arquivo de origem. Em coleções de imagens, o manifesto é ampliado e serve de índice.","ex"],
+ ["├── a1/","Leitura, harmonização de formato, unidades e calibração. Por padrão não vai ao repositório: fica no armazenamento de trabalho.","pr"],
+ ["├── b1/","Dados com marcação de qualidade. É o produto de referência. Acompanha um <code>qc-report.md</code> com as regras aplicadas e a contagem por valor de qualidade.","pr"],
+ ["└── c1/","Produtos derivados, agregados e de síntese. Só existe quando há cálculo a registrar.","pr"]
+];
+const META=[
+ ["Conjunto","datacite.<nível>.json","O que é, de quem é, como citar",
+  "Descoberta e citação. Também é o que se cadastra na POLARIS e no bloco de citação do Dataverse. Campos propostos:<ul><li><b>Informação básica:</b> título, identificador, nível, idioma, resumo, palavras-chave, versão</li><li><b>Descrição científica:</b> tipo de dado, variáveis, método, protocolo, tratamento, fase (linha de base ou fumigação)</li><li><b>Instrumentação:</b> instrumento, fabricante, modelo, software</li><li><b>Cobertura:</b> início e fim, frequência, parcelas, coordenadas, estrato</li><li><b>Pessoas:</b> autores com ORCID, responsável pela coleta, supervisor, grupo científico</li><li><b>Estrutura e acesso:</b> formatos, número de arquivos, tamanho</li><li><b>Embargo e licença</b></li><li><b>Relações:</b> DOI, nível de origem, publicações, financiamento</li></ul>Os únicos campos da POLARIS documentados nos relatórios são título, subtítulo, sigla, idioma e resumo; o que ela exporta está a confirmar."],
+ ["Arquivo","<nível>/MANIFEST.csv","Quais arquivos existem e se estão íntegros",
+  "Gerado pelo script, uma linha por arquivo: <code>path</code>, <code>size_bytes</code>, <code>sha256</code>, <code>level</code>, <code>plot</code>, <code>context</code>, <code>date_start</code>, <code>date_end</code>, <code>source_file</code>.<br><br>Permite conferir uma transferência (por exemplo, a migração para a infraestrutura local) e substitui a contagem manual de arquivos nos relatórios."],
+ ["Variável","data-dictionary.csv","O que cada coluna significa",
+  "Uma linha por variável e nível: <code>name</code>, <code>long_name</code>, <code>unit</code>, <code>data_type</code>, <code>valid_min</code>, <code>valid_max</code>, <code>missing_value</code>, <code>method</code>, <code>instrument</code>, <code>qc_rule</code>, <code>source_name</code>.<br><br>A coluna <code>source_name</code> é o mapa entre o cabeçalho original e o nome padronizado, e é o que o script de a1 lê. O vocabulário de variáveis e unidades ainda precisa ser escrito com cada grupo."],
+ ["Proveniência","provenance.json","Como o dado foi gerado",
+  "Uma entrada por execução: nível gerado, data, quem executou, script e versão, hash do manifesto de entrada, número de arquivos e registros de entrada e de saída, parâmetros.<br><br>Para etapas manuais ou em software proprietário (ImageJ, RiSCAN Pro, DJI Terra), registra operador, software, versão e parâmetros. No b1, acompanha o <code>qc-report.md</code>."]
+];
+return {TYPES,COL,D,TREE,META};
+}
+
+/* ================= English content ================= */
+function dataEN(){
+const P=dataPT();
+const TYPES={
+ S:{n:"Continuous sensor",ref:"b1",
+  l:{"00":"Datalogger file as downloaded, with the instrument header. Never concatenated or edited.",
+     a1:"File parsed; <code>timestamp_utc</code>; standard variable names and units; documented calibration; duplicate rows from overlapping downloads removed; regular time grid with explicit gaps.",
+     b1:"<code>_qc</code> columns: physical limits, rate of change, stuck sensor, consistency between sensors, maintenance periods.",
+     c1:"30-minute, hourly and daily means; gap filling; turbulent fluxes; sap flux density and transpiration."},
+  fmt:"00: datalogger format (to be confirmed). a1 onwards: wide CSV, one file per month; netCDF for 5 and 10 Hz, one file per day.",
+  md:"Sensor model and serial number, height or depth, datalogger and program, recording interval, clock time zone, calibration history.",
+  note:"If one datalogger file holds several instruments, the micrometeorology 00 stays in a single package per tower (<code>met-logger</code>) and the per-instrument datasets exist from a1 onwards."},
+ C:{n:"Manual campaign",ref:"b1",
+  l:{"00":"Field spreadsheet or sheet as delivered, one per campaign or date.",
+     a1:"Long table: one row per individual or point and date (<code>date</code>, <code>plot</code>, <code>individual_id</code>, <code>variable</code>, <code>value</code>, <code>unit</code>). Units converted to the standard.",
+     b1:"Tags checked against the individuals table; scientific name checked; out-of-range values; consistency between campaigns; duplicates. Result in the <code>qc</code> column.",
+     c1:"Only when something is calculated: basal area, biomass and carbon, increment, mortality and recruitment, plot means."},
+  fmt:"00: original spreadsheet. a1 onwards: long CSV; b1 is a single file with all campaigns, reissued after each new campaign.",
+  md:"Protocol and version, inclusion criterion, field team, point of measurement, allometric equation and wood density source.",
+  note:"Where the validated value is already the final product (traits, water potential, epiphytes), c1 is added only if the group asks for species or plot means."},
+ CI:{n:"Instrument campaign",ref:"b1",
+  l:{"00":"Instrument file (LI-6800, LI-600, soil analyser) and field notes, kept separate.",
+     a1:"Two tables per campaign: instrument readings, with variables renamed and configuration preserved; and field notes in tabular form.",
+     b1:"Readings joined to the notes, with input and output counts and a list of what did not match. Acceptance criteria: stability, leaks, ranges, repeated reading.",
+     c1:"Calculated parameters: Vcmax and Jmax at 25 °C, water-use efficiency, ETR; total, heterotrophic and autotrophic respiration."},
+  fmt:"00: LI-6800 TXT; XLSX, TXT, JSON and .81x for soil respiration. a1 onwards: CSV.",
+  md:"Model, serial number and firmware; last calibration; chamber conditions; calculation method and reference.",note:""},
+ L:{n:"Laboratory",ref:"b1",
+  l:{"00":"Laboratory spreadsheet or equipment output, as delivered.",
+     a1:"Long table per sample and analyte, with <code>sample_id</code>, collection date, analysis date, method and unit.",
+     b1:"Blanks, replicates and detection limit; sum of fractions consistent with the total; out-of-range values.",
+     c1:"Rates and stocks: production per area and day, stock, root productivity and turnover, resorption efficiency, curve parameters (P50, TLP)."},
+  fmt:"00: original spreadsheet. a1 onwards: long CSV.",
+  md:"Laboratory, analytical method and reference, equipment, detection limit, sample preparation, where the physical sample is kept.",
+  note:"Every row carries the sample identifier (<code>s-&lt;YYYYMMDD&gt;-&lt;plot&gt;-&lt;unit&gt;-&lt;seq&gt;</code>), which links the result to the field collection."},
+ I:{n:"Images",ref:"c1",
+  l:{"00":"Original image, renamed by the convention, with no cropping, rotation or recompression. The manifest of this level is extended and works as the image index.",
+     a1:null,b1:null,
+     c1:"Table of extracted values (LAI, roots per window, leaf area). Each row points to its source image and carries <code>image_qc</code>."},
+  fmt:"00: original JPG or PNG. c1: CSV; annotated images go in <code>annotations/</code>.",
+  md:"Camera and lens, capture settings, scale (pixels per cm), analysis software and version, operator.",
+  note:"The image is not reprocessed, so there is no a1 or b1. To be decided: whether the original images are published with the c1, since 00 is restricted by default."},
+ N:{n:"LiDAR",ref:"b1",
+  l:{"00":"Scanner project and raw scans; flight trajectory and GNSS data.",
+     a1:"Point cloud registered and georeferenced per plot and campaign, in a single declared coordinate system.",
+     b1:"Point cloud filtered, classified (ground and vegetation), clipped to the plot; registration error report.",
+     c1:"DTM, DSM and CHM; plant area density profiles; segmented trees and structural models; per-tree table."},
+  fmt:"00: manufacturer format (to be confirmed). a1 and b1: LAZ. c1: GeoTIFF, CSV, LAS/LAZ per tree.",
+  md:"Instrument, scan pattern, positions per plot, registration method, coordinate system, point density, software and version of each step.",
+  note:"Registration and classification are done in proprietary software: provenance records operator, version and parameters. The 00 may stay in institutional storage, referenced by the repository."},
+ G:{n:"FACE system",ref:"b1",
+  l:{"00":"Control system logs as recorded (format and frequency to be confirmed).",
+     a1:"Time series per plot: measured concentration, target, ambient, CO2 flow rate, wind, system state.",
+     b1:"Test, failure and maintenance periods flagged; consistency between sensors.",
+     c1:"1- and 5-minute means; fraction of time within bands around the target; CO2 consumption; Multiport profiles."},
+  fmt:"00: to be confirmed. a1 onwards: wide CSV.",
+  md:"Control system version, analysers and calibration, position of sampling points, control algorithm parameters.",
+  note:"This is the record of the experimental treatment: once fumigation starts, every other dataset depends on it. Today it has no package and no portfolio entry."},
+ R:{n:"Site reference",ref:"tab",
+  l:{"00":"Only when the table originates from a field spreadsheet or note: that source is preserved.",a1:null,b1:null,c1:null},
+  fmt:"Versioned CSV tables, with no derived levels.",
+  md:"Who maintains it, date of last update, origin of each record.",
+  note:"Plots, tagged individuals, species, sampling units, samples, sensors and events. Without these tables, census validation and links between datasets do not work."}
+};
+const E=[
+["Radiation (four components, total and diffuse)","SWin, SWout, LWin, LWout, Rn; total and diffuse SW (W/m²)","CNR4 (Kipp & Zonen); SPN1 (Delta-T)","Plots 1 and 2, tower top","60 s; since 16 Sep 2024 (P1) and 28 May 2025 (P2)","Portfolio: Meteorological data. Micromet front, currently without a 00 folder."],
+["Incident and reflected PAR profile","PARin, PARout (µmol/m²s)","Skye","Plots 1 and 2; 4 heights","60 s",""],
+["Air temperature and humidity profile","Ta (°C), RH (%)","HygroVUE (Campbell)","Plots 1 and 2; 4 heights","60 s",""],
+["Canopy temperature (infrared)","Tc (°C), 4 directions","SI-111-SS (Apogee)","Plots 1 and 2; ~36 m","60 s",""],
+["Atmospheric pressure","Patm (hPa)","PTB-110 (Vaisala)","Plots 1 and 2","60 s",""],
+["Precipitation","Rain (mm)","TB4 (Hyquest)","Plots 1 and 2; top","60 s",""],
+["2D wind profile","Wind speed and direction","WindSonic (Gill)","P1 (2 heights), P2 (4 heights)","60 s",""],
+["Soil profile","Volumetric water content, temperature, electrical conductivity","SoilVue 10 (Campbell)","All six plots; 9 depths (0.05 to 1 m)","60 s; since Aug–Sep 2025 (P6 to be confirmed)","In plots 3, 4, 6 and 7 the download appears to be manual (to be confirmed)."],
+["Atmospheric CO2/H2O profile","CO2 (ppm), H2O (ppt)","AP200 (Campbell)","Plots 1 and 2; 6 intakes (0.5 to 38 m)","5 Hz; since 5 Feb 2025 (P1)","High frequency: netCDF, one file per day."],
+["Turbulence (3D sonic)","u, v, w, H, Tau, u*","WindMaster (Gill)","Plot 1 only; 2 heights","10 Hz raw; since 19 Dec 2024","The 30-minute means shown today are, under this rule, c1."],
+["Tree census","DBH, height, species, basal area, biomass, mortality, recruitment","Census of individuals > 20 mm; BIOMASS package","6 plots, 15 m radius","Annual; since 2016 or 2017 (reports disagree)","Portfolio: Forest inventory data."],
+["Dendrometer bands","Diameter increment","Dendrometer bands","to be confirmed","to be confirmed","Only one figure, in the March 2026 Data Report."],
+["Liana census","Diameter (≥ 1 cm), species, biomass, increment, mortality","Tagging, measurement and vouchers","6 plots; ~330 individuals","Annual; Apr 2025 and Apr 2026","Portfolio: Liana data (to be confirmed)."],
+["Epiphyte inventory","Family, genus, species, abundance, height of occurrence","to be confirmed","Plots 2, 3, 4 and 7","Dates to be confirmed","No portfolio entry."],
+["Seedlings","No data presented","—","—","\"Awaiting processing\"","Levels to be defined once data exist."],
+["Terrestrial LiDAR, monitoring","Canopy height, PAVD, PAI","RIEGL VZ400i","6 rings","Monthly, quarterly and annual; since Sep 2025","No portfolio entry. Campaign type goes in the context."],
+["Terrestrial LiDAR, individual trees","Per-tree structural models, DBH, height, crown","RIEGL VZ-400i; RiSCAN Pro, LiS Tree Analyzer","Examples from plots 1 and 2","2023 and 2024 surveys","No portfolio entry."],
+["UAV LiDAR","Point cloud, DTM, DSM, CHM","Zenmuse L2 on DJI Matrice 350 RTK; DJI Terra","Whole site","Sep 2025","No portfolio entry."],
+["Soil, clusters","Ammonium, nitrate, enzyme activity","5 clusters per plot; 0–5, 5–10, 10–30 cm","6 plots","Twice a year; since May 2024","No portfolio entry."],
+["Soil, pits","Soil C and N, bulk density, ammonium, nitrate","5 pits per plot; down to 2 m","6 plots","Single campaign, Oct 2022 to Jul 2023","No portfolio entry."],
+["Soil respiration","Total, heterotrophic and autotrophic CO2 flux","Paired PVC collars","5 pairs per plot, 6 plots","Every 28 days","00 package: 854 files, Aug 2023 to Mar 2026. Data since 2015 not curated."],
+["Litterfall","Production of leaves, wood, flowers, fruits, twigs","Traps; sorting and weighing","P1 and P2 until Mar 2023; 6 plots since Sep 2023","Fortnightly; since Aug 2015","00 package: 731 files, Aug 2015 to Mar 2026. Origin of the 00 (cumulative spreadsheet split?) to be reconciled."],
+["Litter stock","Stock and fractions","20 × 20 cm frame; oven at 65 °C","5 points per plot","Campaigns in 2025 and 2026","00 package: 1 spreadsheet (28 Oct 2025), not renamed."],
+["Litterfall leaf area","Leaf area, leaf mass per area","Scanner and ImageJ","2 traps per plot","Monthly; since 2015/2016","Portfolio: Leaf area litterfall. Mass per area combines this dataset with litterfall."],
+["Herbivory 2017–2022","Remaining and consumed area","Leaf scans; ImageJ","Plots 1 and 2","Monthly; Jan 2017 to Mar 2023","Closed historical dataset."],
+["Fine roots, cores","Stock, productivity, turnover","Soil and ingrowth cores","5 points per plot","Quarterly, then every four months; since Feb 2024","Portfolio: Belowground data (to be confirmed)."],
+["Root morphology images","Root images by campaign and category","to be confirmed","to be confirmed","Feb 2024 to Nov 2025","00 package: 595 images. Match with C8 to be confirmed."],
+["Roots, pits","Biomass, SRL, SRA, RTD, phosphatase","Monoliths down to 1 m; auger from 1 to 2 m","5 pits per plot","Single campaign",""],
+["Minirhizotron, historical","Fine-root stock, productivity, mortality","Minirhizotron tubes","Plots 1 and 2; 0–90 cm","Nov 2016 to Nov 2019","Closed historical dataset."],
+["Minirhizotron, new tubes","same as above","Minirhizotron tubes","5 tubes per plot","Installed in 2025","00 package: 1,158 images, Nov 2025 to Mar 2026 (match to be confirmed). 00 folder missing from the local copy in Sep 2026."],
+["Sap flow","Sap velocity at two xylem depths","SFM1-X (ICT International)","6 plots; ~57 trees","30 min; manual download","00 package: 525 files, Apr 2025 to Mar 2026. The current 00 is a monthly extract with record selection; the cumulative file goes to origin/."],
+["Hydraulic traits, trees","TLP, P12/P50/P88, gmin, xylem anatomy","PV and vulnerability curves","Control and eCO2 plots","May 2024, May 2025, Mar 2026","Portfolio: Hydraulic data."],
+["Trees outside the plots","Tagging, GPS position, diameter","Field survey","128 trees of 17 species","Nov 2026","Goes into the individuals table; the field spreadsheet is preserved in 00."],
+["Hydraulic traits, lianas","P12/P50/P88, PV curve, gmin","PMS 600D pressure chamber","6 plots","2025; Apr 2026",""],
+["Diurnal cycles (trees and lianas)","gs, leaf water potential, leaf temperature","LI-600, Scholander chamber, IR thermometer","Trees with sap flow sensors; 49 lianas","2025","Absent from the reports after Jul 2026. Tree/liana split to be decided."],
+["Water potential (trees and lianas)","Predawn and midday Ψ","Scholander chamber","6 plots","Seasonal",""],
+["Canopy fluorescence","ΦPSII, ETR","LI-600","Canopy","2025 and Mar 2026","No portfolio entry."],
+["Gas exchange, trees","A, gs, E, Vcmax, Jmax","LI-6800; one-point method","66 canopy trees, 87 understory trees","Wet and dry seasons of 2025 and 2026","00 package: 361 files, Apr 2025 to Mar 2026, by stratum."],
+["Gas exchange, lianas","A, gs, Vcmax, Jmax","LI-6800","52 canopy lianas","Oct and Nov 2025","To be decided: liana context within photosynthesis, or its own dataset."],
+["Understory PAR","PAR","HOBO sensors","16 understory trees","to be confirmed","No named person responsible."],
+["Leaf area index","LAI, diffuse light transmission","Hemispherical photographs","12 traps","Every 28 days; since Sep 2024","00 package: 408 images, Sep 2024 to Feb 2026."],
+["Leaf demography","Leaf birth and fall; longevity","Observation from the towers","P1 and P2; 23 individuals","Monthly; 2016 to Sep 2024; closed","00 package: 48 files, Jul 2020 to Sep 2024. Data from 2016 to Jun 2020 not curated."],
+["Nutrient resorption","Resorption efficiency of N, P, Ca, Mg, K","Tagged leaves; chemical analysis","P1, P2, P3","2019 and 2024; closed",""],
+["Functional traits, trees","SLA, thickness, chlorophyll, C:N, P, stomata","to be confirmed","6 plots","Baseline","Portfolio: Functional traits data."],
+["Traits, lianas","LMA, LDMC, SPAD, wood density","to be confirmed","~150 lianas","2025",""],
+["Phenocam","Not described","—","—","—","Appears only in the list of 15 datasets of March 2026."],
+["CO2 enrichment","Concentration, target, ambient, CO2 flow rate, wind","NG-FCP system","Plot 1 (tests)","Tests in Jul and Oct 2026","No package and no portfolio entry."],
+["Multiport","Vertical CO2 profile, 8 points","Multiport system","Plots 3, 4, 6 and 7","No data presented",""],
+["FACE anemometers","Wind","to be confirmed","Plots 3 and 6","to be confirmed",""],
+["Canopy interventions","Dates and description of gaps and falls","Notes","6 plots","2024 to 2025","Becomes part of the site event log."],
+["Socio-environmental","No data described","—","—","—","If there are interviews, the raw data cannot be published: anonymisation and ethics approval are required."],
+["Modelling","No dataset described","—","—","—","Model outputs are not observations; the level scheme does not apply."]
+];
+if(E.length!==P.D.length)console.error("EN/PT dataset count mismatch",E.length,P.D.length);
+const D=P.D.map((d,i)=>({...d,name:E[i][0],vars:E[i][1],inst:E[i][2],where:E[i][3],freq:E[i][4],note:E[i][5]}));
+const TREE=[
+ ["data/<dataset-id>/","Package root. The <code>dataset-id</code> is unique, lower case, hyphenated, and used identically in the folder, file names, metadata and repository.","ex"],
+ ["├── README.md","In English, following the model already in use: header, abstract, scope, temporal coverage, organisation, naming rules, statistics, metadata JSON, contacts and reading examples. It gains two sections: levels available in this dataset, and known limitations.","ex"],
+ ["├── CHANGELOG.md","What changed in each version of the package, including raw files that were resubmitted and marked as superseded.","pr"],
+ ["├── process_level00.py","Script that builds level 00, with the inclusion and exclusion rules. It already exists in each of the nine packages and stays at the root.","ex"],
+ ["├── process_levela1.py / b1 / c1","One script per derived level. Every level is reproducible from 00; when a step is manual or done in proprietary software, provenance records operator, version and parameters.","pr"],
+ ["├── metadata/","Dataset, variable and processing metadata (Section 5).","pr"],
+ ["│   ├── datacite.<level>.json","One file per repository record, since each published level is a record with its own title, authors and access. Today the DataCite-compatible JSON sits inside the README.","pr"],
+ ["│   ├── data-dictionary.csv","One row per variable and level: name, unit, valid range, method, quality rule, and the column name in the source file.","pr"],
+ ["│   └── provenance.json","One entry per run: level produced, date, who ran it, script version, hash of the input manifest, input and output counts.","pr"],
+ ["├── docs/","Field protocol, field sheets, manuals, calibration and supplementary material that is not primary data.","pr"],
+ ["├── origin/","Only when 00 is a reorganisation or selection of what was received (as with sap flow, whose 00 files are monthly extracts of a cumulative file). Holds the file as received, not renamed.","pr"],
+ ["├── 00/","Organised raw data. Mandatory and never altered. It carries a <code>MANIFEST.csv</code> with path, size, hash, plot, dates and source file. For image collections the manifest is extended and works as the index.","ex"],
+ ["├── a1/","Parsing, format harmonisation, units and calibration. By default it does not go to the repository: it stays in working storage.","pr"],
+ ["├── b1/","Data with quality flags. This is the reference product. It comes with a <code>qc-report.md</code> listing the rules applied and the count per quality value.","pr"],
+ ["└── c1/","Derived, aggregated and synthesis products. It exists only when there is a calculation to record.","pr"]
+];
+const META=[
+ ["Dataset","datacite.<level>.json","What it is, whose it is, how to cite it",
+  "Discovery and citation. It is also what is registered in POLARIS and in the Dataverse citation block. Proposed fields:<ul><li><b>Basic information:</b> title, identifier, level, language, abstract, keywords, version</li><li><b>Scientific description:</b> data type, variables, method, protocol, treatment, phase (baseline or fumigation)</li><li><b>Instrumentation:</b> instrument, manufacturer, model, software</li><li><b>Coverage:</b> start and end, frequency, plots, coordinates, stratum</li><li><b>People:</b> authors with ORCID, person responsible for collection, supervisor, science group</li><li><b>Structure and access:</b> formats, number of files, size</li><li><b>Embargo and licence</b></li><li><b>Relations:</b> DOI, source level, publications, funding</li></ul>The only POLARIS fields documented in the reports are title, subtitle, acronym, language and abstract; what it exports is to be confirmed."],
+ ["File","<level>/MANIFEST.csv","Which files exist and whether they are intact",
+  "Generated by the script, one row per file: <code>path</code>, <code>size_bytes</code>, <code>sha256</code>, <code>level</code>, <code>plot</code>, <code>context</code>, <code>date_start</code>, <code>date_end</code>, <code>source_file</code>.<br><br>It makes it possible to verify a transfer (for example, the migration to the local infrastructure) and replaces manual file counts in the reports."],
+ ["Variable","data-dictionary.csv","What each column means",
+  "One row per variable and level: <code>name</code>, <code>long_name</code>, <code>unit</code>, <code>data_type</code>, <code>valid_min</code>, <code>valid_max</code>, <code>missing_value</code>, <code>method</code>, <code>instrument</code>, <code>qc_rule</code>, <code>source_name</code>.<br><br>The <code>source_name</code> column maps the original header to the standard name, and is what the a1 script reads. The vocabulary of variables and units still has to be written with each group."],
+ ["Provenance","provenance.json","How the data were produced",
+  "One entry per run: level produced, date, who ran it, script and version, hash of the input manifest, number of input and output files and records, parameters.<br><br>For manual steps or proprietary software (ImageJ, RiSCAN Pro, DJI Terra), it records operator, software, version and parameters. At b1 it comes with the <code>qc-report.md</code>."]
+];
+return {TYPES,COL:P.COL,D,TREE,META};
+}
+
+/* ================= textos de interface / interface strings ================= */
+const UI={
+pt:{
+ title:"AmazonFACE — Padronização dos dados (proposta)",
+ brand:"AmazonFACE · Curadoria e gestão de dados",badge:"Proposta em discussão",pos:"Posição: 15/12/2026",
+ h1:"Padronização dos dados",
+ lead:'Guia interativo da proposta de padronização dos dados do AmazonFACE e do inventário dos conjuntos descritos nos Data Reports. Nada aqui foi implementado nem validado com os grupos científicos, e nenhum arquivo de dados foi inspecionado: o que aparece como "a confirmar" depende de verificação nos pacotes ou com os responsáveis. Os nomes de arquivo gerados nesta página são ilustrativos.',
+ navt:"Nesta página",sec:"Seção",
+ nav:["Níveis por tipo","Nome de arquivo","Estrutura do pacote","Coleções","Metadados","Conjuntos mapeados","Em aberto"],
+ stats:["linhas no mapeamento","identificadores de conjunto","com pacote 00 existente","com níveis propostos, sem pacote"],
+ t1:"Níveis de processamento por tipo de dado",
+ d1:'Todo conjunto tem o nível <code class="c">00</code>. Os demais só existem quando há uma transformação real a registrar. Escolha um tipo para ver o que cada nível significa e quais não se aplicam.',
+ common:"<strong>Regras comuns.</strong> Unidades e calibração entram no <code>a1</code>; o julgamento de qualidade entra no <code>b1</code> e nunca apaga o valor medido (0 sem problema, 1 suspeito, 2 ruim, 3 ausente, 4 corrigido ou preenchido, este só no <code>c1</code>). Tabelas de sensor são largas (uma coluna por variável, com <code>&lt;variavel&gt;_qc</code>); tabelas de campanha e laboratório são longas (uma linha por observação, com coluna <code>qc</code>).",
+ role:{"00":"Bruto organizado",a1:"Leitura e harmonização",b1:"Qualidade",c1:"Produto derivado"},
+ na:"Não se aplica a este tipo.",step:(i)=>`Etapa ${i} de 4`,refb:"Referência",fmt:"Formatos",md:"Metadados específicos",
+ t2:"Montador de nome de arquivo",
+ d2:'O nível 00 mantém o padrão já em uso. Os níveis derivados seguem a mesma lógica, sem o marcador <code class="c">raw</code> e sem o nome original. Monte um exemplo:',
+ l_ds:"Conjunto",l_plot:"Parcela ou abrangência",l_unit:"Complemento do contexto",l_lvl:"Nível",l_per:"Período",term:"Nome de arquivo (ilustrativo)",
+ exc:'<strong>Exceções conhecidas ao padrão 00 atual.</strong> Litter Stock é uma planilha única e não foi renomeada; o marcador <code>raw</code> existe "nos pacotes padronizados", não necessariamente em todos; os valores de <code>context</code> usados hoje estão a confirmar. Se divergirem do vocabulário proposto, vale o que já existe.',
+ plots:[["p01","p01 (eCO2)"],["p02","p02 (controle)"],["p03","p03 (eCO2)"],["p04","p04 (controle)"],["p06","p06 (eCO2)"],["p07","p07 (controle)"],["t01","t01 (torre da p01)"],["t02","t02 (torre da p02)"],["site","site (todo o sítio)"],["out","out (fora das parcelas)"]],
+ units:[["","nenhum"],["canopy","canopy (estrato)"],["understory","understory (estrato)"],["trap05","trap05 (coletor)"],["tube03","tube03 (tubo)"],["pit02","pit02 (trincheira)"],["collar05","collar05 (colar)"],["h03","h03 (nível de altura)"],["d020","d020 (profundidade, cm)"],["annual","annual (campanha LiDAR)"],["monthly","monthly (campanha LiDAR)"]],
+ seg:{site:"sítio",ds:"conjunto",ctx:"contexto",lvl:"nível",date:"data de aquisição",raw:"marcador de bruto",orig:"nome original, mantido",oext:"extensão original",per:"período",prod:"produto (opcional)",ext:"extensão"},
+ ph:{orig:"<nome-original>",per:"<período>",camp:"<tipo de campanha>",part:"<partição por data da coleta>/",ym:"<AAAA>/<MM>/",yyyymm:"<AAAAMM>",date:"AAAAMMDD"},
+ hint00:"No nível 00 a data é única (AAAAMMDD): a da coleta ou aquisição. Para arquivo que cobre vários dias, a proposta é usar a data do primeiro registro (a confirmar o que os pacotes atuais fazem). O arquivo nunca é alterado.",
+ hintBad:"<strong>Período inválido:</strong> use AAAA, AAAAMM, AAAAMMDD ou AAAAMMDD-AAAAMMDD. ",
+ hintD:"Nos níveis derivados o período pode ser um dia, um mês, um ano ou um intervalo, sempre em UTC. O segmento de produto só aparece quando o conjunto tem mais de uma tabela ou produto no mesmo nível. O tratamento (eCO2 ou controle) não entra no nome: a parcela já o determina.",
+ t3:"Estrutura de um pacote",d3:"Um pacote por conjunto. Clique em cada item para ver para que serve e se já existe ou é proposto.",
+ exists:"já existe",proposed:"proposto",
+ part_h:"Partição dentro de cada nível",
+ part_tbl:"<thead><tr><th>Tipo de dado</th><th>Partição proposta para conjuntos novos</th></tr></thead><tbody><tr><td>Sensor contínuo e sistema FACE</td><td><code>&lt;nível&gt;/&lt;AAAA&gt;/&lt;MM&gt;/</code> (mais <code>/&lt;DD&gt;/</code> para 5 e 10 Hz)</td></tr><tr><td>Campanha e laboratório</td><td>no <code>00</code>, por data da coleta; a partir do <code>a1</code>, sem partição ou por ano</td></tr><tr><td>Imagens</td><td>no <code>00</code>, por data, parcela e unidade</td></tr><tr><td>LiDAR</td><td><code>&lt;nível&gt;/&lt;AAAAMM&gt;-&lt;tipo de campanha&gt;/&lt;parcela&gt;/</code></td></tr></tbody>",
+ part_warn:"<strong>A confirmar.</strong> As partições dos pacotes 00 existentes não mudam. Os relatórios as descrevem só em termos gerais; a ordem exata das pastas precisa ser verificada nos pacotes.",
+ t4:"Organização das coleções no repositório",d4:"Coleções temáticas seguindo as seções do Data Report, mais uma coleção de referência do sítio. Clique em uma coleção para ver seus conjuntos na lista da Seção 6.",
+ rows:(n)=>`${n} ${n===1?"linha":"linhas"} no mapeamento`,
+ rec_h:"O que vira registro no repositório",
+ rec_tbl:"<thead><tr><th>Nível</th><th>Registro</th><th>Acesso padrão proposto</th></tr></thead><tbody><tr><td><code>00</code></td><td>Sempre, para preservação</td><td>Restrito ao grupo responsável e à curadoria</td></tr><tr><td><code>a1</code></td><td>Não, por padrão: fica no armazenamento de trabalho, reproduzível pelo script</td><td>—</td></tr><tr><td><code>b1</code></td><td>Sim: produto de referência, o que recebe DOI</td><td>Conforme política de dados e embargo do grupo</td></tr><tr><td><code>c1</code></td><td>Sim, registro próprio, citando a origem</td><td>Idem</td></tr></tbody>",
+ rec_info:"Produto que combina vários conjuntos ganha <code>dataset-id</code> e pacote próprios, só com o nível <code>c1</code>, e a proveniência lista os conjuntos e versões de entrada.",
+ rec_warn:"<strong>A decidir e a confirmar.</strong> Coleções por tema ou por grupo científico (depende de quem aprova a publicação). Na instalação local do Dataverse: herança de permissões e numeração de versões. Política de DOI e quais registros vão ao DataMap.",
+ t5:"Metadados em quatro camadas",d5:"Cada camada responde a uma pergunta diferente e tem um arquivo próprio no pacote.",layer:"Camada",
+ t6:"Conjuntos mapeados",d6:"Os conjuntos identificados nos dez Data Reports (dez/2025 a dez/2026), com o identificador, o tipo, a coleção e os níveis propostos. Clique em uma linha para ver os detalhes.",
+ l_q:"Buscar",l_fc:"Coleção",l_ft:"Tipo de dado",l_fs:"Situação",qph:"nome, identificador, instrumento…",
+ all:"Todas",allm:"Todos",fs:[["","Todas"],["ex","Com pacote 00 existente"],["pr","Sem pacote (identificador proposto)"]],
+ list_leg:'Níveis em verde: propostos para o conjunto · "Referência" na Seção 1: nível que vira o registro citável',
+ count:(n,t)=>`${n} de ${t} linhas`,none:"Nenhum conjunto com esses filtros.",tbd:"a definir",tbdT:"A definir",pk:"pacote 00",existing:"existente",
+ f:{id:"Identificador",col:"Coleção",type:"Tipo de dado",vars:"Variáveis",inst:"Método / instrumento",where:"Onde",freq:"Frequência e período",note:"Situação e notas",ex:"Nomes ilustrativos"},
+ seelv:"ver o que cada nível significa",
+ t7:"O que ainda está em aberto",d7:"A proposta só pode ser aplicada depois destas decisões e verificações.",
+ o1h:"Decisões da coordenação ou dos grupos",
+ o1:"<li>Coleções por tema ou por grupo científico.</li><li>Um registro por nível, com <code>00</code> restrito e <code>a1</code> não depositado; e se as imagens originais são publicadas junto com o <code>c1</code>.</li><li>Micrometeorologia em dez conjuntos por instrumento ou em um por torre.</li><li>Fuso horário dos dados de sensor (proposto: UTC) e netCDF para 5 e 10 Hz.</li><li>Fonte taxonômica de referência.</li><li>Quem mantém as tabelas de referência do sítio.</li><li>Destino do bruto de LiDAR e de outras coleções muito grandes.</li>",
+ o2h:"A confirmar antes de aplicar",
+ o2:"<li>Formato de origem dos arquivos de micrometeorologia, LiDAR e sistema FACE, e se um arquivo de datalogger reúne vários instrumentos.</li><li>Valores de <code>context</code> e estrutura exata dos nove pacotes 00 existentes.</li><li>O que a POLARIS exporta; campos exigidos pelo Dataverse local e pelo DataMap.</li><li>Política de dados: licença, embargo e regra de DOI.</li>",
+ o3h:"Regras ainda não escritas",
+ o3:"<li>Adequação dos nove pacotes atuais sem tocar no <code>00</code>.</li><li>Quem aprova a passagem de nível e com qual evidência.</li><li>Vocabulário de variáveis e unidades, por conjunto.</li><li>Nomes de equipe e coordenadas de indivíduos em tabelas publicáveis.</li>",
+ foot:"Fontes: Data Reports do AmazonFACE (dez/2025 a dez/2026) e relatório mensal de atividades de setembro/2026. Esta página é um arquivo único e não carrega nada da internet."
+},
+en:{
+ title:"AmazonFACE — Data standardisation (proposal)",
+ brand:"AmazonFACE · Data curation and management",badge:"Proposal under discussion",pos:"As of 15 December 2026",
+ h1:"Data standardisation",
+ lead:'Interactive guide to the proposed AmazonFACE data standard and to the inventory of datasets described in the Data Reports. Nothing here has been implemented or validated with the science groups, and no data files were inspected: anything marked "to be confirmed" depends on checking the packages or asking the people responsible. File names generated on this page are illustrative.',
+ navt:"On this page",sec:"Section",
+ nav:["Levels by type","File name","Package structure","Collections","Metadata","Mapped datasets","Open points"],
+ stats:["rows in the mapping","dataset identifiers","with an existing 00 package","with proposed levels, no package"],
+ t1:"Processing levels by data type",
+ d1:'Every dataset has level <code class="c">00</code>. The others exist only when there is a real transformation to record. Choose a type to see what each level means and which ones do not apply.',
+ common:"<strong>Common rules.</strong> Units and calibration belong to <code>a1</code>; quality judgement belongs to <code>b1</code> and never deletes the measured value (0 no problem, 1 suspect, 2 bad, 3 missing, 4 corrected or filled, the last only at <code>c1</code>). Sensor tables are wide (one column per variable, with <code>&lt;variable&gt;_qc</code>); campaign and laboratory tables are long (one row per observation, with a <code>qc</code> column).",
+ role:{"00":"Organised raw data",a1:"Parsing and harmonisation",b1:"Quality",c1:"Derived product"},
+ na:"Does not apply to this type.",step:(i)=>`Step ${i} of 4`,refb:"Reference",fmt:"Formats",md:"Type-specific metadata",
+ t2:"File name builder",
+ d2:'Level 00 keeps the pattern already in use. Derived levels follow the same logic, without the <code class="c">raw</code> marker and without the original name. Build an example:',
+ l_ds:"Dataset",l_plot:"Plot or extent",l_unit:"Context complement",l_lvl:"Level",l_per:"Period",term:"File name (illustrative)",
+ exc:'<strong>Known exceptions to the current 00 pattern.</strong> Litter Stock is a single spreadsheet and was not renamed; the <code>raw</code> marker exists "in the standardised packages", not necessarily in all of them; the <code>context</code> values in use today are to be confirmed. If they differ from the proposed vocabulary, what already exists prevails.',
+ plots:[["p01","p01 (eCO2)"],["p02","p02 (control)"],["p03","p03 (eCO2)"],["p04","p04 (control)"],["p06","p06 (eCO2)"],["p07","p07 (control)"],["t01","t01 (tower in p01)"],["t02","t02 (tower in p02)"],["site","site (whole site)"],["out","out (outside the plots)"]],
+ units:[["","none"],["canopy","canopy (stratum)"],["understory","understory (stratum)"],["trap05","trap05 (litter trap)"],["tube03","tube03 (tube)"],["pit02","pit02 (soil pit)"],["collar05","collar05 (collar)"],["h03","h03 (height level)"],["d020","d020 (depth, cm)"],["annual","annual (LiDAR campaign)"],["monthly","monthly (LiDAR campaign)"]],
+ seg:{site:"site",ds:"dataset",ctx:"context",lvl:"level",date:"acquisition date",raw:"raw marker",orig:"original name, kept",oext:"original extension",per:"period",prod:"product (optional)",ext:"extension"},
+ ph:{orig:"<original-name>",per:"<period>",camp:"<campaign type>",part:"<partition by collection date>/",ym:"<YYYY>/<MM>/",yyyymm:"<YYYYMM>",date:"YYYYMMDD"},
+ hint00:"At level 00 the date is a single one (YYYYMMDD): the collection or acquisition date. For a file covering several days, the proposal is to use the date of the first record (what the current packages do is to be confirmed). The file is never altered.",
+ hintBad:"<strong>Invalid period:</strong> use YYYY, YYYYMM, YYYYMMDD or YYYYMMDD-YYYYMMDD. ",
+ hintD:"At derived levels the period can be a day, a month, a year or a range, always in UTC. The product segment appears only when the dataset has more than one table or product at the same level. The treatment (eCO2 or control) is not part of the name: the plot already determines it.",
+ t3:"Package structure",d3:"One package per dataset. Click an item to see what it is for and whether it already exists or is proposed.",
+ exists:"already exists",proposed:"proposed",
+ part_h:"Partitioning within each level",
+ part_tbl:"<thead><tr><th>Data type</th><th>Proposed partitioning for new datasets</th></tr></thead><tbody><tr><td>Continuous sensor and FACE system</td><td><code>&lt;level&gt;/&lt;YYYY&gt;/&lt;MM&gt;/</code> (plus <code>/&lt;DD&gt;/</code> for 5 and 10 Hz)</td></tr><tr><td>Campaign and laboratory</td><td>at <code>00</code>, by collection date; from <code>a1</code> onwards, no partition or by year</td></tr><tr><td>Images</td><td>at <code>00</code>, by date, plot and unit</td></tr><tr><td>LiDAR</td><td><code>&lt;level&gt;/&lt;YYYYMM&gt;-&lt;campaign type&gt;/&lt;plot&gt;/</code></td></tr></tbody>",
+ part_warn:"<strong>To be confirmed.</strong> The partitioning of the existing 00 packages does not change. The reports describe it only in general terms; the exact folder order has to be checked in the packages.",
+ t4:"Organisation of collections in the repository",d4:"Thematic collections following the sections of the Data Report, plus a site reference collection. Click a collection to see its datasets in the list in Section 6.",
+ rows:(n)=>`${n} ${n===1?"row":"rows"} in the mapping`,
+ rec_h:"What becomes a repository record",
+ rec_tbl:"<thead><tr><th>Level</th><th>Record</th><th>Proposed default access</th></tr></thead><tbody><tr><td><code>00</code></td><td>Always, for preservation</td><td>Restricted to the responsible group and the curation team</td></tr><tr><td><code>a1</code></td><td>No, by default: it stays in working storage, reproducible by the script</td><td>—</td></tr><tr><td><code>b1</code></td><td>Yes: the reference product, the one that receives a DOI</td><td>According to the data policy and the group's embargo</td></tr><tr><td><code>c1</code></td><td>Yes, its own record, citing its source</td><td>Same as above</td></tr></tbody>",
+ rec_info:"A product that combines several datasets gets its own <code>dataset-id</code> and package, with level <code>c1</code> only, and provenance lists the input datasets and versions.",
+ rec_warn:"<strong>To be decided and confirmed.</strong> Collections by theme or by science group (depends on who approves publication). In the local Dataverse installation: permission inheritance and version numbering. DOI policy and which records go to DataMap.",
+ t5:"Metadata in four layers",d5:"Each layer answers a different question and has its own file in the package.",layer:"Layer",
+ t6:"Mapped datasets",d6:"The datasets identified in the ten Data Reports (Dec 2025 to Dec 2026), with the proposed identifier, type, collection and levels. Click a row to see the details.",
+ l_q:"Search",l_fc:"Collection",l_ft:"Data type",l_fs:"Status",qph:"name, identifier, instrument…",
+ all:"All",allm:"All",fs:[["","All"],["ex","With an existing 00 package"],["pr","No package (proposed identifier)"]],
+ list_leg:'Levels in green: proposed for the dataset · "Reference" in Section 1: the level that becomes the citable record',
+ count:(n,t)=>`${n} of ${t} rows`,none:"No dataset matches these filters.",tbd:"to be defined",tbdT:"To be defined",pk:"00 package",existing:"existing",
+ f:{id:"Identifier",col:"Collection",type:"Data type",vars:"Variables",inst:"Method / instrument",where:"Where",freq:"Frequency and period",note:"Status and notes",ex:"Illustrative names"},
+ seelv:"see what each level means",
+ t7:"What is still open",d7:"The proposal can only be applied after these decisions and checks.",
+ o1h:"Decisions for the coordination or the groups",
+ o1:"<li>Collections by theme or by science group.</li><li>One record per level, with <code>00</code> restricted and <code>a1</code> not deposited; and whether original images are published with the <code>c1</code>.</li><li>Micrometeorology as ten datasets by instrument or one per tower.</li><li>Time zone of sensor data (proposed: UTC) and netCDF for 5 and 10 Hz.</li><li>Reference taxonomic source.</li><li>Who maintains the site reference tables.</li><li>Where the raw LiDAR and other very large collections are kept.</li>",
+ o2h:"To be confirmed before applying",
+ o2:"<li>Source format of the micrometeorology, LiDAR and FACE system files, and whether one datalogger file holds several instruments.</li><li><code>context</code> values and exact structure of the nine existing 00 packages.</li><li>What POLARIS exports; fields required by the local Dataverse and by DataMap.</li><li>Data policy: licence, embargo and DOI rule.</li>",
+ o3h:"Rules not yet written",
+ o3:"<li>Bringing the nine current packages into line without touching <code>00</code>.</li><li>Who approves moving between levels, and on what evidence.</li><li>Vocabulary of variables and units, per dataset.</li><li>Team names and coordinates of individuals in publishable tables.</li>",
+ foot:"Sources: AmazonFACE Data Reports (Dec 2025 to Dec 2026) and the monthly activity report of September 2026. This page is a single file and loads nothing from the internet."
+}};
+
+/* ================= estado e renderização ================= */
+let lang="pt",T=UI.pt,TYPES,COL,D,TREE,META;
+let curType="S",openIdx=-1,treeSel=0,metaSel=0;
+const TN=k=>k==="X"?T.tbdT:TYPES[k].n;
+
+function drawTypes(){
+  const c=$("#typeChips");c.innerHTML="";
+  for(const k in TYPES){
+    const on=k===curType;
+    const b=el("button",{type:"button","aria-pressed":on,class:"cursor-pointer rounded-full px-4 py-1.5 text-sm font-medium transition "+(on?"bg-emerald-700 text-white shadow-sm":"bg-white text-slate-700 ring-1 ring-slate-300 ring-inset hover:bg-slate-50 dark:bg-slate-900 dark:text-slate-300 dark:ring-slate-700 dark:hover:bg-slate-800")+FOCUS},esc(TYPES[k].n));
+    b.onclick=()=>{curType=k;drawTypes()};c.append(b)}
+  const Y=TYPES[curType],g=$("#levelCards");g.innerHTML="";
+  LV.forEach((l,i)=>{const t=Y.l[l],isRef=Y.ref===l;
+    const cls=t?(isRef?"border-emerald-600 bg-emerald-50/50 ring-1 ring-emerald-600 dark:bg-emerald-400/5":"border-slate-200 bg-white dark:border-slate-800 dark:bg-slate-900"):"border-dashed border-slate-300 bg-slate-50 dark:border-slate-700 dark:bg-slate-950";
+    g.append(el("div",{class:"rich relative rounded-xl border p-5 "+cls},
+      `<div class="flex items-center justify-between"><span class="inline-flex h-9 min-w-9 items-center justify-center rounded-lg px-2 font-mono text-sm font-bold ${t?"bg-emerald-700 text-white":"bg-slate-200 text-slate-500 dark:bg-slate-800 dark:text-slate-500"}">${l}</span>`+
+      (isRef?`<span class="rounded-full bg-emerald-700 px-2.5 py-0.5 text-[11px] font-semibold whitespace-nowrap text-white">${T.refb}</span>`:`<span class="text-[11px] font-medium text-slate-400">${T.step(i+1)}</span>`)+
+      `</div><div class="mt-3 text-sm font-semibold ${t?"text-slate-900 dark:text-white":"text-slate-400"}">${T.role[l]}</div>`+
+      `<p class="mt-1.5 text-sm leading-6 ${t?"":"text-slate-400 italic dark:text-slate-500"}">${t||T.na}</p>`))});
+  $("#typeMeta").innerHTML=`<dt class="font-medium text-slate-500 dark:text-slate-400">${T.fmt}</dt><dd class="rich leading-6">${Y.fmt}</dd><dt class="font-medium text-slate-500 dark:text-slate-400">${T.md}</dt><dd class="leading-6">${Y.md}</dd>`;
+  $("#typeNote").innerHTML=Y.note?`<div class="callout-warn rich">${Y.note}</div>`:"";
+}
+
+function setOptions(sel,opts,keep){const v=keep===undefined?sel.value:keep;sel.innerHTML="";opts.forEach(o=>sel.append(new Option(o[1],o[0])));if(opts.some(o=>o[0]===v))sel.value=v}
+function fillFilters(){
+  setOptions($("#fc"),[["",T.all],...Object.keys(COL).map(k=>[k,COL[k]])]);
+  setOptions($("#ft"),[["",T.allm],...Object.keys(TYPES).map(k=>[k,TYPES[k].n])]);
+  setOptions($("#fs"),T.fs);
+  $("#q").placeholder=T.qph;
+}
+function example(d){
+  if(!d.lv.length||d.id==="—")return "";
+  const last=d.lv[d.lv.length-1], ctx={S:"p01",N:"p01-annual",I:"p01",G:"p01",R:"site"}[d.t]||"site";
+  const c2=d.col==="met"&&d.code!=="M9"?"t01":ctx;
+  const ext=d.t==="N"?(last==="c1"?"chm.tif":"laz"):"csv";
+  const out=[`mao.${d.id}.${c2}.00.20270105.raw.${T.ph.orig}.<ext>`];
+  if(last!=="00")out.push(`mao.${d.id}.${d.t==="S"||d.t==="G"||d.t==="N"?c2:"site"}.${last}.${d.t==="S"||d.t==="G"?"202701":"2027"}.${ext}`);
+  return out.map(x=>`<div class="overflow-x-auto rounded-md bg-slate-900 px-3 py-1.5 font-mono text-xs whitespace-nowrap text-slate-200">${esc(x)}</div>`).join("");
+}
+function pills(d){
+  if(!d.lv.length)return `<span class="text-xs text-slate-400">${T.tbd}</span>`;
+  return LV.map(l=>`<span class="inline-flex h-6 w-8 items-center justify-center rounded font-mono text-[11px] font-bold ${d.lv.includes(l)?"bg-emerald-700 text-white":"bg-slate-100 text-slate-300 dark:bg-slate-800 dark:text-slate-600"}">${l}</span>`).join("");
+}
+function drawList(){
+  const q=$("#q").value.trim().toLowerCase(),c=$("#fc").value,t=$("#ft").value,s=$("#fs").value;
+  const L=$("#list");L.innerHTML="";let n=0;
+  D.forEach((d,i)=>{
+    if(c&&d.col!==c)return; if(t&&d.t!==t)return;
+    if(s==="ex"&&!d.ex)return; if(s==="pr"&&d.ex)return;
+    if(q&&!(d.name+" "+d.id+" "+d.inst+" "+d.vars+" "+d.code).toLowerCase().includes(q))return;
+    n++;
+    const on=openIdx===i;
+    const wrap=el("div",{class:on?"bg-slate-50 dark:bg-slate-950/40":""});
+    const r=el("button",{type:"button","aria-expanded":on,class:"grid w-full cursor-pointer grid-cols-[3.5rem_minmax(0,1fr)_auto] items-center gap-4 px-5 py-3 text-left text-sm transition hover:bg-slate-50 md:grid-cols-[3.5rem_minmax(0,1.6fr)_minmax(0,1.2fr)_10rem_auto_1rem] dark:hover:bg-slate-800/50"+FOCUS},
+      `<span class="font-mono text-xs text-slate-400">${esc(d.code)}</span>`+
+      `<span class="font-medium text-slate-900 dark:text-slate-100">${esc(d.name)}${d.ex?B_EX+T.pk+"</span>":""}</span>`+
+      `<span class="hidden truncate font-mono text-xs text-slate-600 md:block dark:text-slate-400">${esc(d.id)}</span>`+
+      `<span class="hidden text-xs text-slate-500 md:block dark:text-slate-400">${esc(TN(d.t))}</span>`+
+      `<span class="flex gap-1">${pills(d)}</span>`+
+      `<span class="hidden text-slate-400 transition md:block ${on?"rotate-90":""}" aria-hidden="true">›</span>`);
+    r.onclick=()=>{openIdx=on?-1:i;drawList()};
+    wrap.append(r);
+    if(on){
+      const ex=example(d);
+      const row=(k,v)=>`<dt class="font-medium text-slate-500 dark:text-slate-400">${k}</dt><dd class="rich leading-6">${v}</dd>`;
+      wrap.append(el("div",{class:"border-t border-slate-200 px-5 py-5 md:pl-[5.5rem] dark:border-slate-800"},
+       `<dl class="grid gap-x-6 gap-y-2.5 text-sm sm:grid-cols-[170px_1fr]">`+
+        row(T.f.id,`<code>${esc(d.id)}</code>${d.ex?B_EX+T.existing+"</span>":B_PR+T.proposed+"</span>"}`)+
+        row(T.f.col,esc(COL[d.col]))+
+        row(T.f.type,esc(TN(d.t))+(d.t!=="X"?` · <a class="font-medium text-emerald-700 underline decoration-emerald-600/30 underline-offset-2 hover:decoration-emerald-600 dark:text-emerald-300" href="#niveis" data-t="${d.t}">${T.seelv}</a>`:""))+
+        row(T.f.vars,esc(d.vars))+row(T.f.inst,esc(d.inst))+row(T.f.where,esc(d.where))+row(T.f.freq,esc(d.freq))+
+        (d.note?row(T.f.note,esc(d.note)):"")+
+        (ex?row(T.f.ex,`<div class="space-y-1.5">${ex}</div>`):"")+`</dl>`));
+      const a=wrap.querySelector("a[data-t]");if(a)a.onclick=()=>{curType=a.dataset.t;drawTypes()};
+    }
+    L.append(wrap);
+  });
+  if(!n)L.append(el("div",{class:"px-5 py-10 text-center text-sm text-slate-500"},T.none));
+  $("#count").textContent=T.count(n,D.length);
+}
+
+const SEGC=["text-rose-300","text-sky-300","text-emerald-300","text-fuchsia-300","text-amber-300","text-violet-300","text-orange-300","text-slate-300"];
+const SEGD=["bg-rose-400","bg-sky-400","bg-emerald-400","bg-fuchsia-400","bg-amber-400","bg-violet-400","bg-orange-400","bg-slate-400"];
+function fillBuilder(first){
+  const seen=new Set(),o=[];
+  D.forEach(d=>{if(d.id==="—"||!d.lv.length||seen.has(d.id))return;seen.add(d.id);o.push([d.id,`${d.id} — ${d.name}`])});
+  setOptions($("#fDs"),o,first?"sap-flow":undefined);
+  setOptions($("#fPlot"),T.plots,first?"p06":undefined);
+  setOptions($("#fUnit"),T.units);
+  fillLevels();build();
+}
+function fillLevels(){
+  const d=D.find(x=>x.id===$("#fDs").value),s=$("#fLvl"),old=s.value;
+  setOptions(s,d.lv.map(l=>[l,l+" — "+T.role[l].toLowerCase()]),d.lv.includes(old)?old:(d.lv.includes("b1")?"b1":d.lv[d.lv.length-1]));
+}
+function build(){
+  const d=D.find(x=>x.id===$("#fDs").value),lvl=$("#fLvl").value,G=T.seg;
+  const ctx=[$("#fPlot").value,$("#fUnit").value].filter(Boolean).join("-");
+  const per=$("#fPer").value.trim();const ok=/^(\d{4}|\d{6}|\d{8}|\d{8}-\d{8})$/.test(per);
+  let segs,hint;
+  if(lvl==="00"){
+    const date=/^\d{8}$/.test(per)?per:T.ph.date;
+    segs=[["mao",G.site],[d.id,G.ds],[ctx,G.ctx],["00",G.lvl],[date,G.date],["raw",G.raw],[T.ph.orig,G.orig],["<ext>",G.oext]];
+    hint=T.hint00;
+  }else{
+    const ext=d.t==="N"?(lvl==="c1"?"tif":"laz"):"csv";
+    segs=[["mao",G.site],[d.id,G.ds],[ctx,G.ctx],[lvl,G.lvl],[ok?per:T.ph.per,G.per]];
+    if(d.t==="N"&&lvl==="c1")segs.push(["chm",G.prod]);
+    segs.push([ext,G.ext]);
+    hint=(ok?"":T.hintBad)+T.hintD;
+  }
+  $("#fOut").innerHTML=segs.map((s,i)=>`<span class="${SEGC[i%8]}">${esc(s[0])}</span>`).join('<span class="text-slate-600">.</span>');
+  $("#fLegend").innerHTML=segs.map((s,i)=>`<span class="inline-flex items-center gap-2 rounded-md bg-white px-2.5 py-1 text-xs ring-1 ring-slate-200 ring-inset dark:bg-slate-900 dark:ring-slate-700"><span class="h-2 w-2 rounded-full ${SEGD[i%8]}"></span><span class="font-mono font-semibold text-slate-900 dark:text-slate-100">${esc(s[0])}</span><span class="text-slate-500 dark:text-slate-400">${esc(s[1])}</span></span>`).join("");
+  const y=per.slice(0,4),m=per.slice(4,6);
+  let part="";
+  if(d.t==="S"||d.t==="G")part=(/^\d{6,}/.test(per)?`${y}/${m}/`:T.ph.ym);
+  else if(d.t==="N")part=`${/^\d{6}/.test(per)?per.slice(0,6):T.ph.yyyymm}-${$("#fUnit").value||T.ph.camp}/${$("#fPlot").value}/`;
+  else if(lvl==="00")part=T.ph.part;
+  $("#fPath").textContent=`data/${d.id}/${lvl}/${part}`;
+  $("#fHint").innerHTML=hint;
+}
+
+function drawTree(){
+  const t=$("#tree");t.innerHTML="";
+  TREE.forEach((x,i)=>{
+    const on=i===treeSel;
+    const b=el("button",{type:"button","aria-pressed":on,class:"flex w-full cursor-pointer items-center justify-between gap-3 rounded-md px-3 py-1.5 text-left whitespace-pre transition "+(on?"bg-emerald-700 text-white":"text-slate-700 hover:bg-white hover:shadow-sm dark:text-slate-300 dark:hover:bg-slate-900")+FOCUS},
+      `<span>${esc(x[0])}</span><span class="h-1.5 w-1.5 shrink-0 rounded-full ${x[2]==="ex"?"bg-emerald-500":"bg-amber-500"} ${on?"ring-2 ring-white/60":""}"></span>`);
+    b.onclick=()=>{treeSel=i;drawTree()};t.append(b)});
+  const x=TREE[treeSel];
+  $("#treeDetail").innerHTML=`<div class="flex flex-wrap items-center gap-y-2"><h3 class="font-mono text-base font-semibold text-slate-900 dark:text-white">${esc(x[0].replace(/^[│├└─ ]+/,""))}</h3>${x[2]==="ex"?B_EX+T.exists+"</span>":B_PR+T.proposed+"</span>"}</div><p class="rich mt-3 text-sm leading-6">${x[1]}</p>`+
+   `<div class="mt-6 flex gap-5 border-t border-slate-200 pt-4 text-xs text-slate-500 dark:border-slate-800"><span class="inline-flex items-center gap-2"><span class="h-1.5 w-1.5 rounded-full bg-emerald-500"></span>${T.exists}</span><span class="inline-flex items-center gap-2"><span class="h-1.5 w-1.5 rounded-full bg-amber-500"></span>${T.proposed}</span></div>`;
+}
+
+function drawColl(){
+  const c=$("#collCards");c.innerHTML="";
+  for(const k in COL){
+    const n=D.filter(d=>d.col===k).length;
+    const b=el("button",{type:"button",class:"group flex cursor-pointer items-center justify-between gap-3 rounded-xl border border-slate-200 bg-white px-4 py-3.5 text-left transition hover:border-emerald-600 hover:shadow-sm dark:border-slate-800 dark:bg-slate-900 dark:hover:border-emerald-500"+FOCUS},
+      `<span><span class="block text-sm font-semibold text-slate-900 dark:text-white">${esc(COL[k])}</span><span class="mt-0.5 block text-xs text-slate-500 dark:text-slate-400">${T.rows(n)}</span></span><span class="text-slate-300 transition group-hover:translate-x-0.5 group-hover:text-emerald-600" aria-hidden="true">→</span>`);
+    b.onclick=()=>{$("#fc").value=k;$("#ft").value="";$("#fs").value="";$("#q").value="";openIdx=-1;drawList();location.hash="#datasets"};
+    c.append(b);
+  }
+}
+
+function drawMeta(){
+  const c=$("#metaCards");c.innerHTML="";
+  META.forEach((m,i)=>{
+    const on=i===metaSel;
+    const b=el("button",{type:"button","aria-pressed":on,class:"flex cursor-pointer flex-col items-start rounded-xl border p-4 text-left transition "+(on?"border-emerald-600 bg-emerald-50/50 ring-1 ring-emerald-600 dark:bg-emerald-400/5":"border-slate-200 bg-white hover:border-slate-300 dark:border-slate-800 dark:bg-slate-900 dark:hover:border-slate-700")+FOCUS},
+      `<span class="text-[11px] font-semibold tracking-wide text-slate-400 uppercase">${T.layer} ${i+1}</span><span class="mt-1 block text-sm font-semibold text-slate-900 dark:text-white">${esc(m[0])}</span><span class="mt-1 block font-mono text-xs text-emerald-700 dark:text-emerald-300">${esc(m[1])}</span><span class="mt-2 block text-sm text-slate-600 dark:text-slate-400">${esc(m[2])}</span>`);
+    b.onclick=()=>{metaSel=i;drawMeta()};c.append(b)});
+  $("#metaDetail").innerHTML=`<h3 class="mb-2 text-base font-semibold text-slate-900 dark:text-white">${esc(META[metaSel][0])}</h3><div>${META[metaSel][3]}</div>`;
+}
+
+function drawStats(){
+  const ids=new Set(D.filter(d=>d.id!=="—").map(d=>d.id));
+  const V=[D.length,ids.size,D.filter(d=>d.ex).length,D.filter(d=>!d.ex&&d.lv.length).length];
+  $("#stats").innerHTML=V.map((v,i)=>`<div class="rounded-xl border border-slate-200 bg-slate-50 px-4 py-3 dark:border-slate-800 dark:bg-slate-950"><dd class="text-2xl font-semibold tracking-tight text-slate-900 dark:text-white">${v}</dd><dt class="mt-0.5 text-xs text-slate-500 dark:text-slate-400">${T.stats[i]}</dt></div>`).join("");
+}
+const NAVID=["niveis","nomes","pacote","colecoes","metadados","datasets","decisoes"];
+let navCur="niveis";
+function drawNav(){
+  $("#nav").innerHTML=NAVID.map((id,i)=>{const on=id===navCur;
+    return `<a href="#${id}" class="flex shrink-0 items-center gap-3 rounded-lg px-3 py-2 text-sm whitespace-nowrap transition ${on?"bg-white font-semibold text-emerald-800 shadow-sm ring-1 ring-slate-200 dark:bg-slate-900 dark:text-emerald-300 dark:ring-slate-800":"text-slate-600 hover:bg-slate-100 hover:text-slate-900 dark:text-slate-400 dark:hover:bg-slate-900 dark:hover:text-white"}"><span class="font-mono text-xs ${on?"text-emerald-600":"text-slate-400"}">0${i+1}</span>${T.nav[i]}</a>`}).join("");
+}
+function spy(){
+  let cur=NAVID[0];
+  for(const id of NAVID){if(document.getElementById(id).getBoundingClientRect().top<=140)cur=id}
+  if(cur!==navCur){navCur=cur;drawNav()}
+}
+
+function setLang(l,first){
+  lang=l==="en"?"en":"pt";T=UI[lang];
+  ({TYPES,COL,D,TREE,META}=lang==="en"?dataEN():dataPT());
+  document.documentElement.lang=lang==="en"?"en":"pt-BR";document.title=T.title;
+  document.querySelectorAll("[data-i]").forEach(e=>{const k=e.dataset.i,m=/^e(\d)$/.exec(k);e.innerHTML=m?`${T.sec} ${m[1]}`:T[k]});
+  document.querySelectorAll("#langSwitch button").forEach(b=>b.setAttribute("aria-pressed",b.dataset.lang===lang));
+  drawStats();drawTypes();fillFilters();drawList();fillBuilder(first);drawTree();drawColl();drawMeta();drawNav();
+  try{localStorage.setItem("af-lang",lang)}catch(e){}
+}
+["q","fc","ft","fs"].forEach(i=>$("#"+i).addEventListener("input",()=>{openIdx=-1;drawList()}));
+$("#fDs").addEventListener("input",()=>{fillLevels();build()});
+["fPlot","fUnit","fLvl","fPer"].forEach(i=>$("#"+i).addEventListener("input",build));
+document.querySelectorAll("#langSwitch button").forEach(b=>b.onclick=()=>setLang(b.dataset.lang));
+addEventListener("scroll",spy,{passive:true});
+let init=new URLSearchParams(location.search).get("lang");
+if(!init){try{init=localStorage.getItem("af-lang")}catch(e){}}
+if(!init)init=(navigator.language||"pt").toLowerCase().startsWith("pt")?"pt":"en";
+setLang(init,true);
+</script>
+</body>
+</html>

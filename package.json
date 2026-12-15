@@ -1,0 +1,7 @@
+{
+  "name": "amazonface-data-standards",
+  "private": true,
+  "description": "Interactive guide to the proposed AmazonFACE data standard",
+  "scripts": { "build": "python build.py" },
+  "devDependencies": { "@tailwindcss/cli": "^4.3.5", "tailwindcss": "^4.3.5" }
+}

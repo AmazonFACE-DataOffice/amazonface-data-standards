@@ -1,0 +1,38 @@
+@import "tailwindcss" source(none);
+@source "./";
+
+@theme {
+  --font-sans: "Segoe UI Variable Text", "Segoe UI", system-ui, -apple-system, Roboto, "Helvetica Neue", Arial, sans-serif;
+  --font-mono: "Cascadia Mono", "Cascadia Code", Consolas, ui-monospace, Menlo, monospace;
+}
+
+@layer base {
+  html { scroll-behavior: smooth; }
+  section { scroll-margin-top: 5rem; }
+}
+
+@layer components {
+  .eyebrow { @apply text-xs font-semibold tracking-wider text-emerald-700 uppercase dark:text-emerald-400; }
+  .h2 { @apply mt-1 text-2xl font-semibold tracking-tight text-slate-900 dark:text-white; }
+  .h3 { @apply text-sm font-semibold text-slate-900 dark:text-white; }
+  .sub { @apply mt-2 max-w-3xl text-sm leading-6 text-slate-600 dark:text-slate-400; }
+  .panel { @apply mt-6 rounded-2xl border border-slate-200 bg-white p-6 shadow-sm dark:border-slate-800 dark:bg-slate-900; }
+  .lbl { @apply mb-1.5 block text-xs font-medium text-slate-600 dark:text-slate-400; }
+  .inp { @apply block w-full rounded-lg border border-slate-300 bg-white px-3 py-2 text-sm text-slate-900 shadow-sm focus:border-emerald-600 focus:ring-2 focus:ring-emerald-600/20 focus:outline-none dark:border-slate-700 dark:bg-slate-950 dark:text-slate-100; }
+  .c, .rich code { @apply rounded bg-slate-100 px-1.5 py-0.5 font-mono text-[0.85em] text-slate-800 dark:bg-slate-800 dark:text-slate-200; }
+  .callout-info { @apply mt-5 rounded-lg border border-slate-200 bg-slate-50 px-4 py-3 text-sm leading-6 text-slate-700 dark:border-slate-800 dark:bg-slate-950 dark:text-slate-300; }
+  .callout-warn { @apply mt-4 rounded-lg border border-amber-200 bg-amber-50 px-4 py-3 text-sm leading-6 text-amber-950 dark:border-amber-400/20 dark:bg-amber-400/5 dark:text-amber-100; }
+  .callout-info strong, .callout-warn strong { @apply font-semibold; }
+  .rich ul, .lst { @apply mt-3 list-disc space-y-1.5 pl-5 text-sm leading-6; }
+  .rich b { @apply font-semibold text-slate-900 dark:text-white; }
+  .tblwrap { @apply mt-3 overflow-x-auto rounded-xl border border-slate-200 dark:border-slate-800; }
+  .tbl { @apply w-full text-left text-sm; }
+  .tbl th { @apply bg-slate-50 px-4 py-2.5 text-xs font-semibold tracking-wide text-slate-500 uppercase dark:bg-slate-950 dark:text-slate-400; }
+  .tbl td { @apply border-t border-slate-200 px-4 py-3 align-top dark:border-slate-800; }
+}
+
+@layer components {
+  .langbtn { @apply inline-flex cursor-pointer items-center gap-1.5 rounded-md px-2 py-1 text-xs font-semibold text-slate-500 transition hover:text-slate-900 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-emerald-600 dark:text-slate-400 dark:hover:text-white; }
+  .langbtn[aria-pressed="true"] { @apply bg-white text-slate-900 shadow-sm ring-1 ring-slate-200 dark:bg-slate-950 dark:text-white dark:ring-slate-700; }
+  .langbtn[aria-pressed="false"] svg { @apply opacity-60; }
+}
